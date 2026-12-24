@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>schimmel.live · under construction</title>
+<meta name="description" content="schimmel.live is under construction. Check back soon.">
+<style>
+  :root {
+    --yellow: #f5c400;
+    --orange: #ff7a1a;
+    --ink: #111418;
+    --paper: #f7f4ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--paper);
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  /* ---------- Photo with a slow "camera drift" ---------- */
+  .photo {
+    position: fixed; inset: -4%;
+    background: url("under-construction.jpg") center / cover no-repeat;
+    animation: drift 28s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes drift {
+    0%   { transform: scale(1.00) translate(0, 0); }
+    50%  { transform: scale(1.10) translate(-2%, 1.5%); }
+    100% { transform: scale(1.06) translate(2%, -1%); }
+  }
+  .shade {
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(17,20,24,.15) 0%, rgba(17,20,24,.7) 80%),
+      linear-gradient(to bottom, rgba(17,20,24,.05), rgba(17,20,24,.45));
+  }
+
+  /* ---------- Moving caution tape ---------- */
+  .tape {
+    position: fixed; left: -5%; right: -5%; height: 46px;
+    display: flex; align-items: center; justify-content: center;
+    background: repeating-linear-gradient(-45deg, var(--yellow) 0 28px, var(--ink) 28px 56px);
+    background-size: 79.2px 79.2px;
+    animation: tape 2.4s linear infinite;
+    box-shadow: 0 4px 18px rgba(0,0,0,.5);
+    z-index: 3;
+  }
+  .tape.top { top: 26px; transform: rotate(-2deg); }
+  .tape.bottom { bottom: 26px; transform: rotate(2deg); animation-direction: reverse; }
+  .tape span {
+    background: var(--yellow); color: var(--ink);
+    font-weight: 800; letter-spacing: .25em; font-size: 14px;
+    padding: 4px 14px; border: 2px solid var(--ink);
+  }
+  @keyframes tape { to { background-position: 79.2px 0; } }
+
+  /* ---------- Centre card ---------- */
+  main {
+    position: relative; z-index: 2;
+    height: 100%;
+    display: grid; place-items: center;
+    padding: 110px 20px;
+  }
+  .card {
+    max-width: 640px; width: 100%;
+    text-align: center;
+    padding: 36px 32px 30px;
+    background: rgba(17,20,24,.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.55);
+    animation: rise 1s ease-out both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+  .beacon {
+    width: 18px; height: 18px; margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 0 rgba(255,122,26,.7);
+    animation: beacon 1.2s ease-out infinite;
+  }
+  @keyframes beacon {
+    0%   { box-shadow: 0 0 0 0 rgba(255,122,26,.75); background: #ffb36b; }
+    70%  { box-shadow: 0 0 0 22px rgba(255,122,26,0); background: var(--orange); }
+    100% { box-shadow: 0 0 0 0 rgba(255,122,26,0); }
+  }
+
+  .domain {
+    font-size: 13px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--yellow); margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(30px, 6vw, 48px); line-height: 1.05; font-weight: 800;
+    margin-bottom: 14px;
+  }
+  h1 .nowrap { white-space: nowrap; }
+  h1 .dots span {
+    display: inline-block;
+    animation: dot 1.4s infinite;
+  }
+  h1 .dots span:nth-child(2) { animation-delay: .2s; }
+  h1 .dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot { 0%, 60%, 100% { opacity: .15; } 30% { opacity: 1; } }
+
+  p.lead { font-size: 17px; line-height: 1.5; color: #d9d6cd; margin-bottom: 26px; }
+
+  /* ---------- Progress bar ---------- */
+  .progress {
+    height: 14px; border-radius: 8px; overflow: hidden;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .progress .bar {
+    height: 100%; width: 12%;
+    background: repeating-linear-gradient(-45deg, var(--yellow) 0 10px, var(--orange) 10px 20px);
+    background-size: 28.3px 28.3px;
+    animation: fill 9s ease-in-out infinite, stripes 0.8s linear infinite;
+    border-radius: 8px;
+  }
+  @keyframes fill {
+    0% { width: 8%; } 45% { width: 72%; } 60% { width: 68%; } 90% { width: 94%; } 100% { width: 8%; }
+  }
+  @keyframes stripes { to { background-position: 28.3px 0; } }
+
+  .status {
+    margin-top: 10px; font-size: 13px; color: #a9a59b; min-height: 1.3em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  footer {
+    position: fixed; bottom: 90px; left: 0; right: 0;
+    text-align: center; font-size: 12px; color: rgba(247,244,236,.55);
+    z-index: 2;
+  }
+
+  /* People who ask their device for less motion get a still page */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    .progress .bar { width: 60%; }
+  }
+  @media (max-height: 560px) {
+    footer { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="photo" role="img" aria-label="Tiny construction workers renovating a graphics card"></div>
+  <div class="shade"></div>
+
+  <div class="tape top"><span>UNDER CONSTRUCTION</span></div>
+  <div class="tape bottom"><span>UNDER CONSTRUCTION</span></div>
+
+  <main>
+    <div class="card">
+      <div class="beacon" aria-hidden="true"></div>
+      <div class="domain">schimmel.live</div>
+      <h1>Under <span class="nowrap">construction<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span></h1>
+      <p class="lead">Our crew is busy building something new.<br>Please check back soon.</p>
+      <div class="progress" aria-hidden="true"><div class="bar"></div></div>
+      <div class="status" id="status" aria-live="off">Pouring the foundations…</div>
+    </div>
+  </main>
+
+  <footer>© <span id="year">2026</span> schimmel.live</footer>
+
+<script>
+  // Rotating status messages under the progress bar
+  const messages = [
+    "Pouring the foundations…",
+    "Raising the scaffolding…",
+    "Applying fresh thermal paste…",
+    "Tightening the last screws…",
+    "Hanging the HTML…",
+    "Polishing the pixels…"
+  ];
+  const status = document.getElementById("status");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still) {
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % messages.length;
+      status.textContent = messages[i];
+    }, 3000);
+  }
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
