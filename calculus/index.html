@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculus, from the ground up</title>
+<meta name="description" content="Every calculus rule built up from two ideas, one step at a time, with graphs you can move.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23124a52'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23e2b64a'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.schimmel.live/calculus/">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Literata";font-style:normal;font-weight:200 900;font-display:swap;src:url("fonts/literata-latin-opsz-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Literata";font-style:italic;font-weight:200 900;font-display:swap;src:url("fonts/literata-latin-opsz-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="lib/tex-svg.js" async></script>
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#15202b; --muted:#566273; --rule:#d5dbe3;
+  --grid:#e9edf2; --axis:#8a95a4; --note:#e9f0fa;
+  --c1:#1d5bb5; --c2:#bf4209; --c3:#04775a;
+  --c1a:rgba(29,91,181,.16); --c2a:rgba(191,66,9,.16); --c3a:rgba(4,119,90,.18); --n0:rgba(21,32,43,.06);
+  --focus:#1d5bb5;
+  --sans:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141b; --surface:#161d27; --ink:#e6ebf2; --muted:#9ba7b6; --rule:#2b3544;
+    --grid:#1f2834; --axis:#5f6c7d; --note:#1a2636;
+    --c1:#72a9ff; --c2:#ff9a5c; --c3:#45d3a3;
+    --c1a:rgba(114,169,255,.2); --c2a:rgba(255,154,92,.2); --c3a:rgba(69,211,163,.2); --n0:rgba(230,235,242,.07);
+    --focus:#72a9ff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#161d27; --ink:#e6ebf2; --muted:#9ba7b6; --rule:#2b3544;
+  --grid:#1f2834; --axis:#5f6c7d; --note:#1a2636;
+  --c1:#72a9ff; --c2:#ff9a5c; --c3:#45d3a3;
+  --c1a:rgba(114,169,255,.2); --c2a:rgba(255,154,92,.2); --c3a:rgba(69,211,163,.2); --n0:rgba(230,235,242,.07);
+  --focus:#72a9ff;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 1rem);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.075rem;line-height:1.72;-webkit-text-size-adjust:100%}
+a{color:var(--c1)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+
+.page{display:grid;grid-template-columns:14.5rem minmax(0,1fr);gap:3rem;max-width:78rem;margin:0 auto;padding:0 1.5rem 5rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1.5rem);align-self:start;max-height:calc(100vh - 3rem);overflow:auto;padding-top:2.5rem;font-family:var(--sans);font-size:.94rem}
+nav.toc summary{font-weight:700;cursor:pointer;padding:.25rem 0;list-style:none}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc ol{list-style:none;margin:.5rem 0 0;padding:0;counter-reset:ch}
+nav.toc li{counter-increment:ch}
+nav.toc a{display:grid;grid-template-columns:1.8rem 1fr;color:var(--muted);text-decoration:none;padding:.3rem .4rem;border-radius:6px;line-height:1.3}
+nav.toc a::before{content:counter(ch);font-variant-numeric:tabular-nums;color:var(--axis)}
+nav.toc a:hover{color:var(--ink);background:var(--n0)}
+nav.toc a.on{color:var(--ink);font-weight:700;background:var(--n0)}
+nav.toc a.on::before{color:var(--c1)}
+nav.toc li.ref a::before{content:"∑"}
+
+main{min-width:0}
+.prose{max-width:68ch}
+h1,h2,h3{font-family:var(--sans);line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:-.02em;font-weight:700;max-width:14ch;margin-top:2.5rem}
+.lede{font-size:1.2rem;max-width:58ch;margin:1.25rem 0 0;color:var(--ink)}
+.sub{font-family:var(--sans);color:var(--muted);margin:.9rem 0 0;font-size:1rem}
+section.ch{padding-top:4.5rem}
+h2{font-size:clamp(1.6rem,3.2vw,2.15rem);display:flex;gap:.9rem;align-items:baseline;margin-bottom:1.1rem}
+h2 .n{font-size:.95em;color:var(--c1);font-variant-numeric:tabular-nums;min-width:1.4ch}
+h3{font-size:1.25rem;margin:2.4rem 0 .6rem}
+p{margin:0 0 1rem}
+
+.key{background:var(--note);border-left:4px solid var(--c1);border-radius:0 8px 8px 0;padding:.9rem 1.2rem;margin:1.4rem 0;max-width:68ch}
+.key p:last-child{margin-bottom:0}
+.key strong{font-family:var(--sans)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;max-width:100%}
+
+figure.fig{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1rem 1.1rem;margin:1.8rem 0 2rem;max-width:56rem}
+figure.fig.hero{max-width:none;margin-top:2.25rem;border-width:1.5px}
+canvas{display:block;width:100%;border-radius:6px;touch-action:pan-y}
+canvas.drag{cursor:ew-resize}
+canvas.click{cursor:crosshair}
+.stack canvas+canvas{margin-top:.5rem}
+figcaption{font-family:var(--sans);color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:.8rem;max-width:68ch}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin-top:.9rem;font-family:var(--sans);font-size:.95rem}
+.controls label{display:flex;align-items:center;gap:.55rem;flex:1 1 13rem;min-width:0}
+.controls label.inline{flex:0 0 auto}
+.controls label span.l{white-space:nowrap;min-width:3.6rem}
+input[type=range]{flex:1;min-width:6rem;accent-color:var(--c1);height:1.8rem}
+input[type=checkbox],input[type=radio]{accent-color:var(--c1);width:1.05rem;height:1.05rem}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.3rem .5rem}
+output{font-variant-numeric:tabular-nums;min-width:3.2rem;font-weight:700}
+button{font:600 .92rem var(--sans);color:#fff;background:var(--c1);border:0;border-radius:6px;padding:.5rem .9rem;cursor:pointer}
+button.ghost{background:transparent;color:var(--c1);border:1.5px solid var(--c1)}
+button:disabled{opacity:.5;cursor:default}
+:root[data-theme="dark"] button:not(.ghost){color:#0f141b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button:not(.ghost){color:#0f141b}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.4rem 1.2rem;margin-top:.9rem;font-family:var(--sans);font-size:.95rem;font-variant-numeric:tabular-nums}
+.readout div{border-top:1px solid var(--rule);padding-top:.35rem}
+.readout b{display:block;font-size:1.08rem}
+.msg{font-family:var(--sans);margin-top:.7rem;font-weight:700;min-height:1.5em}
+.sw{display:inline-block;width:1.4em;height:.32em;border-radius:2px;vertical-align:middle;margin-right:.35em}
+.sw.c1{background:var(--c1)} .sw.c2{background:var(--c2)} .sw.c3{background:var(--c3)}
+.sw.t1{background:var(--c1a);height:.9em} .sw.t3{background:var(--c3a);height:.9em} .sw.t2{background:var(--c2a);height:.9em}
+.sw.dash{background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 9px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem;align-items:center}
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;font-family:var(--sans);font-size:.95rem;font-variant-numeric:tabular-nums;margin-top:.8rem;min-width:18rem}
+th,td{text-align:right;padding:.3rem .9rem;border-bottom:1px solid var(--rule)}
+th{color:var(--muted);font-weight:700}
+td:first-child,th:first-child{text-align:left}
+
+.derive{border:1px solid var(--rule);border-radius:10px;background:var(--surface);padding:1rem 1.2rem;margin:1.6rem 0;max-width:68ch}
+.derive>.t{font-family:var(--sans);font-weight:700;margin-bottom:.5rem}
+.derive .step{border-left:2px solid var(--rule);padding-left:1rem;margin:.6rem 0}
+.derive .step p{margin:.2rem 0}
+.derive .step.last{border-left-color:var(--c1)}
+.derive-ctl{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+
+details.check{max-width:68ch;border:1px dashed var(--rule);border-radius:8px;padding:.6rem 1rem;margin:1.4rem 0;font-family:var(--sans)}
+details.check summary{cursor:pointer;font-weight:700}
+details.check[open] summary{margin-bottom:.4rem}
+details.check div{font-family:var(--serif)}
+
+ol.steps{padding-left:1.4rem;max-width:68ch} ol.steps li{margin-bottom:.4rem}
+ul.plain{max-width:68ch;padding-left:1.3rem}
+
+.refgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;margin-top:1.4rem}
+.refcard{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem}
+.refcard h3{margin:0 0 .5rem;font-size:1.05rem}
+.refcard table{width:100%;min-width:0;margin:0}
+.refcard td{text-align:left;font-family:var(--serif)}
+.refcard p{font-size:.98rem}
+footer{margin-top:4rem;font-family:var(--sans);color:var(--muted);font-size:.9rem;max-width:68ch}
+
+@media (max-width:900px){
+  .page{grid-template-columns:minmax(0,1fr);gap:0;padding:0 1rem 4rem}
+  nav.toc{position:static;max-height:none;padding-top:1rem}
+  nav.toc details{border:1px solid var(--rule);border-radius:8px;padding:.4rem .8rem;background:var(--surface)}
+  h1{margin-top:1.5rem}
+  figure.fig{padding:.7rem .7rem .9rem}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents">
+  <details open id="tocdetails">
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#limits">Gradient at a point</a></li>
+      <li><a href="#first">First principles</a></li>
+      <li><a href="#dfn">The derivative as a function</a></li>
+      <li><a href="#rules">Building rules</a></li>
+      <li><a href="#special">eˣ, ln x, sin x, cos x</a></li>
+      <li><a href="#tangent">Tangents and normals</a></li>
+      <li><a href="#shape">The shape of a graph</a></li>
+      <li><a href="#opt">Optimisation</a></li>
+      <li><a href="#kin">Kinematics</a></li>
+      <li><a href="#anti">Undoing a derivative</a></li>
+      <li><a href="#riemann">Area as a sum of slices</a></li>
+      <li><a href="#ftc">The fundamental theorem</a></li>
+      <li><a href="#areas">Areas and the reverse chain rule</a></li>
+      <li class="ref"><a href="#ref">Reference sheet</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<header>
+  <h1>Calculus, from the ground up</h1>
+  <p class="lede">Every rule in SL calculus grows from two ideas: zoom in until a curve looks straight, and add up thin slices. This page builds each formula from those two ideas, one step at a time, with graphs you can move.</p>
+  <p class="sub">For IB Mathematics: Analysis and Approaches, Standard Level. Covers the whole calculus topic, from limits to areas between curves.</p>
+
+  <figure class="fig hero">
+    <canvas id="cv-zoom" role="img" aria-label="A wavy curve, shown at a magnification you control, with its tangent line dashed through a marked point."></canvas>
+    <div class="controls">
+      <label><span class="l">Zoom</span><input type="range" id="zoom-k" min="0" max="3" step="0.01" value="0" aria-label="Zoom level"><output id="zoom-out">×1</output></label>
+      <label><span class="l">Point x</span><input type="range" id="zoom-a" min="-2" max="2" step="0.01" value="0.6" aria-label="Position of the point"></label>
+      <button id="zoom-play">Zoom in</button>
+      <button id="zoom-reset" class="ghost">Reset</button>
+    </div>
+    <div class="readout" aria-live="polite">
+      <div>Window width<b id="zoom-w">6</b></div>
+      <div>Largest gap between curve and line<b id="zoom-dev">–</b></div>
+      <div>Gradient of the line it becomes<b id="zoom-m">–</b></div>
+    </div>
+    <figcaption>Zoom in on any point of a smooth curve. Keep going. The curve (<span class="sw c1"></span>solid) becomes indistinguishable from the dashed straight line. A straight line has a gradient, so now the curve does too, at that point. That number is the <strong>derivative</strong>.</figcaption>
+  </figure>
+</header>
+
+<!-- 1 -->
+<section class="ch" id="limits">
+<h2><span class="n">1</span>The gradient at a point</h2>
+<div class="prose">
+<p>A straight line has one gradient everywhere: \(\dfrac{\text{rise}}{\text{run}}\). A curve keeps changing direction, so “the gradient” only makes sense <em>at a particular point</em>. The trouble is that rise over run needs two points. With one point you get \(\frac{0}{0}\), which means nothing.</p>
+<p>The way out: take a second point \(Q\) a small horizontal distance \(h\) away from \(P\). The line through both, a <strong>secant</strong>, has an honest gradient. Then slide \(Q\) towards \(P\) and watch what the gradient settles on.</p>
+</div>
+
+<figure class="fig">
+  <canvas id="cv-sec" class="drag" role="img" aria-label="The curve y equals x squared, with a secant line through P and Q, and the tangent at P dashed."></canvas>
+  <div class="controls">
+    <label><span class="l">P at x =</span><input type="range" id="sec-a" min="-2" max="2" step="0.1" value="1"><output id="sec-a-o">1</output></label>
+    <label><span class="l">h</span><input type="range" id="sec-h" min="-2" max="2" step="0.01" value="1.5"><output id="sec-h-o">1.5</output></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Secant gradient \(\frac{f(a+h)-f(a)}{h}\)<b id="sec-m">–</b></div>
+    <div>Algebra predicts \(2a+h\)<b id="sec-alg">–</b></div>
+    <div>Tangent gradient (limit)<b id="sec-t">–</b></div>
+  </div>
+  <div class="tablewrap"><table aria-label="Secant gradients for shrinking h">
+    <thead><tr><th>h</th><th>f(a + h)</th><th>gradient of PQ</th></tr></thead>
+    <tbody id="sec-table"></tbody>
+  </table></div>
+  <figcaption>\(f(x)=x^2\). <span class="sw c1"></span>curve, <span class="sw c2"></span>secant \(PQ\), <span class="sw dash"></span>tangent at \(P\). Drag on the graph or use the slider to move \(Q\). Approach from both sides: the gradients close in on the same number.</figcaption>
+</figure>
+
+<div class="prose">
+<p>Here is why the table behaves that way. For \(f(x)=x^2\):</p>
+\[\frac{(a+h)^2-a^2}{h}=\frac{a^2+2ah+h^2-a^2}{h}=\frac{2ah+h^2}{h}=2a+h.\]
+<p>We could divide by \(h\) because \(h\) is never actually zero. It only gets as close to zero as we like. As it does, \(2a+h\) gets as close as we like to \(2a\). We write this as a <strong>limit</strong>:</p>
+\[\lim_{h\to 0}\,(2a+h)=2a.\]
+<p>So the tangent to \(y=x^2\) at \(x=a\) has gradient \(2a\). That one cancellation (simplify first, <em>then</em> let \(h\to0\)) is the engine behind everything that follows.</p>
+</div>
+
+<details class="check"><summary>Check yourself: what is the gradient of \(y=x^2\) at \(x=-3\)?</summary>
+<div>\(2a = 2(-3) = -6\). The curve is falling there, so the gradient is negative.</div></details>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="first">
+<h2><span class="n">2</span>Differentiation from first principles</h2>
+<div class="prose">
+<p>Doing the secant-shrinking process for a general point \(x\) gives the definition of the derivative:</p>
+</div>
+<div class="key">
+<p><strong>Definition.</strong> The derivative of \(f\) is</p>
+\[f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}.\]
+<p>If \(y=f(x)\) we also write \(\dfrac{dy}{dx}\). This is Leibniz’s notation: \(\dfrac{\Delta y}{\Delta x}\) is a secant gradient, and \(\dfrac{dy}{dx}\) is what it becomes in the limit.</p>
+</div>
+
+<div class="derive">
+  <div class="t">Derivation: \(f(x)=x^3\)</div>
+  <div class="step"><p>Expand \((x+h)^3\):</p>\[(x+h)^3=x^3+3x^2h+3xh^2+h^3\]</div>
+  <div class="step"><p>Subtract \(f(x)=x^3\). The \(x^3\) terms cancel, and every survivor has a factor of \(h\):</p>\[f(x+h)-f(x)=3x^2h+3xh^2+h^3\]</div>
+  <div class="step"><p>Divide by \(h\):</p>\[\frac{f(x+h)-f(x)}{h}=3x^2+3xh+h^2\]</div>
+  <div class="step last"><p>Let \(h\to 0\). Every term still containing \(h\) disappears:</p>\[f'(x)=3x^2\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+
+<div class="prose">
+<p>See the pattern? The power comes down in front and drops by one. The binomial theorem shows it always happens.</p>
+</div>
+
+<div class="derive">
+  <div class="t">Derivation: \(f(x)=x^n\) for any positive whole number \(n\)</div>
+  <div class="step"><p>By the binomial theorem:</p>\[(x+h)^n=x^n+\binom{n}{1}x^{n-1}h+\binom{n}{2}x^{n-2}h^2+\dots+h^n\]</div>
+  <div class="step"><p>Subtract \(x^n\) and divide by \(h\):</p>\[\frac{(x+h)^n-x^n}{h}=n\,x^{n-1}+\binom{n}{2}x^{n-2}h+\dots+h^{n-1}\]</div>
+  <div class="step"><p>Only the first term has no \(h\) in it. Let \(h\to0\):</p>\[\frac{d}{dx}\left(x^n\right)=n\,x^{n-1}\]</div>
+  <div class="step last"><p>The same rule holds for negative and fractional powers (we can check it later with the chain rule). So rewrite roots and fractions as powers first:</p>\[\frac{d}{dx}\sqrt{x}=\frac{d}{dx}x^{1/2}=\tfrac12x^{-1/2}=\frac{1}{2\sqrt{x}},\qquad \frac{d}{dx}\frac1x=\frac{d}{dx}x^{-1}=-x^{-2}=-\frac{1}{x^2}\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+
+<div class="prose">
+<p>Two simple cases are worth seeing geometrically. A constant function \(y=c\) is a flat line, so its derivative is \(0\). The line \(y=kx\) has gradient \(k\) everywhere, so its derivative is \(k\). Both agree with \(n\,x^{n-1}\) (try \(n=0\) and \(n=1\)).</p>
+</div>
+
+<details class="check"><summary>Check yourself: differentiate \(y=\dfrac{4}{x^2}\).</summary>
+<div>Rewrite as \(4x^{-2}\). Then \(\dfrac{dy}{dx}=4\cdot(-2)x^{-3}=-\dfrac{8}{x^3}\).</div></details>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="dfn">
+<h2><span class="n">3</span>The derivative is itself a function</h2>
+<div class="prose">
+<p>At each \(x\) the curve has a tangent gradient. Record those gradients as heights and you get a brand new graph: the graph of \(f'\). Move the point along the top curve, or press <em>Sweep</em>, and watch the dots build up below.</p>
+</div>
+<figure class="fig">
+  <div class="controls" style="margin-top:0">
+    <label class="inline">Function
+      <select id="d-fn">
+        <option value="sq">f(x) = x²</option>
+        <option value="cube">f(x) = x³</option>
+        <option value="cub2">f(x) = x³ − 3x</option>
+        <option value="sin">f(x) = sin x</option>
+        <option value="exp">f(x) = eˣ</option>
+        <option value="ln">f(x) = ln x</option>
+      </select>
+    </label>
+  </div>
+  <div class="stack" style="margin-top:.8rem">
+    <canvas id="cv-d1" class="drag" role="img" aria-label="Graph of the chosen function with a tangent line at a movable point."></canvas>
+    <canvas id="cv-d2" role="img" aria-label="Graph collecting the gradient values as dots, building the derivative function."></canvas>
+  </div>
+  <div class="controls">
+    <label><span class="l">x</span><input type="range" id="d-x" min="-3" max="3" step="0.01" value="-2.8"></label>
+    <button id="d-sweep">Sweep</button>
+    <label class="inline"><input type="checkbox" id="d-rev"> Reveal the f′ curve</label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>x<b id="d-out-x">–</b></div>
+    <div>Gradient of tangent<b id="d-out-m">–</b></div>
+    <div>Formula<b id="d-ans">–</b></div>
+  </div>
+  <figcaption>Top: <span class="sw c1"></span>\(f\) with its <span class="sw c2"></span>tangent. Bottom: each dot is one tangent gradient, plotted as a height.</figcaption>
+</figure>
+<div class="prose">
+<p>Things to notice, which become the tools of Section 7:</p>
+<ul class="plain">
+<li>Where \(f\) is rising, \(f'\) is above the axis. Where \(f\) is falling, \(f'\) is below.</li>
+<li>At the top of a hill or bottom of a valley, the tangent is flat, so \(f'\) crosses zero.</li>
+<li>For \(\sin x\) the dots trace out \(\cos x\), and for \(e^x\) they trace out \(e^x\) itself. Section 5 explains why.</li>
+</ul>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="rules">
+<h2><span class="n">4</span>Building rules</h2>
+<div class="prose">
+<p>First principles works, but it gets painful fast. Instead, we prove a few rules once and then combine them like building blocks.</p>
+
+<h3>Sums and constant multiples</h3>
+<p>Limits split over addition, and constants pull out. So you differentiate term by term:</p>
+\[\frac{d}{dx}\big(f(x)+g(x)\big)=f'(x)+g'(x),\qquad \frac{d}{dx}\big(k\,f(x)\big)=k\,f'(x).\]
+<p>Example: \(\frac{d}{dx}\left(5x^3-2x+7\right)=15x^2-2\).</p>
+
+<h3>The product rule</h3>
+<p>Products do <em>not</em> split: the derivative of \(x^2\cdot x^3=x^5\) is \(5x^4\), not \(2x\cdot3x^2\). The right rule comes from a rectangle. Think of \(y=uv\) as the area of a rectangle with sides \(u\) and \(v\). When \(x\) changes a little, both sides grow a little. How much does the area grow?</p>
+</div>
+
+<figure class="fig">
+  <canvas id="cv-prod" role="img" aria-label="A rectangle of sides u and v, with a strip v times delta u on the right, a strip u times delta v on top, and a tiny corner delta u times delta v."></canvas>
+  <div class="controls">
+    <label><span class="l">u</span><input type="range" id="p-u" min="1" max="5" step="0.1" value="3.5"><output id="p-u-o">3.5</output></label>
+    <label><span class="l">v</span><input type="range" id="p-v" min="1" max="4" step="0.1" value="2.8"><output id="p-v-o">2.8</output></label>
+    <label><span class="l">Size of the change</span><input type="range" id="p-d" min="0.02" max="1.5" step="0.01" value="1.2"></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><span class="sw t1"></span>\(v\,\Delta u\)<b id="p-a1">–</b></div>
+    <div><span class="sw t2"></span>\(u\,\Delta v\)<b id="p-a2">–</b></div>
+    <div><span class="sw t3"></span>corner \(\Delta u\,\Delta v\)<b id="p-a3">–</b></div>
+    <div>Corner’s share of the extra area<b id="p-share">–</b></div>
+  </div>
+  <figcaption>Shrink the change. The two strips shrink in proportion to the change, but the corner shrinks much faster (it is a product of two small numbers), so its share of the new area heads to zero.</figcaption>
+</figure>
+
+<div class="derive">
+  <div class="t">Derivation: the product rule</div>
+  <div class="step"><p>The new area minus the old area is the two strips plus the corner:</p>\[\Delta(uv)=(u+\Delta u)(v+\Delta v)-uv=v\,\Delta u+u\,\Delta v+\Delta u\,\Delta v\]</div>
+  <div class="step"><p>Divide by \(\Delta x\):</p>\[\frac{\Delta(uv)}{\Delta x}=v\frac{\Delta u}{\Delta x}+u\frac{\Delta v}{\Delta x}+\Delta u\,\frac{\Delta v}{\Delta x}\]</div>
+  <div class="step"><p>As \(\Delta x\to0\), the fractions become derivatives, while the last term is \(\Delta u\to 0\) multiplied by something finite, so it vanishes. That is the corner disappearing.</p></div>
+  <div class="step last">\[\frac{d}{dx}(uv)=u\frac{dv}{dx}+v\frac{du}{dx}\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+
+<details class="check"><summary>Check yourself: use the product rule on \(y=x^2\cdot x^3\). Do you get \(5x^4\)?</summary>
+<div>\(u=x^2,\ v=x^3\). Then \(uv'+vu'=x^2\cdot3x^2+x^3\cdot2x=3x^4+2x^4=5x^4\). It agrees.</div></details>
+
+<div class="prose">
+<h3>The chain rule</h3>
+<p>Many functions are chains: put \(x\) in, get \(u\) out, put \(u\) into another function, get \(y\). For example \(y=\sin(x^2)\) is \(u=x^2\) followed by \(y=\sin u\). Each link stretches small changes by its own derivative. Follow a small interval through both links:</p>
+</div>
+
+<figure class="fig">
+  <canvas id="cv-chain" role="img" aria-label="Three number lines for x, u and y, with a small interval on each and dashed lines showing how the x interval maps to the u interval and then to the y interval."></canvas>
+  <div class="controls">
+    <label><span class="l">x</span><input type="range" id="c-x" min="0.2" max="2.3" step="0.01" value="1.1"><output id="c-x-o">1.1</output></label>
+    <label><span class="l">Δx</span><input type="range" id="c-d" min="0.005" max="0.4" step="0.005" value="0.25"><output id="c-d-o">0.25</output></label>
+  </div>
+  <div class="tablewrap"><table aria-label="Stretch factors through the chain">
+    <thead><tr><th>Link</th><th>measured ratio</th><th>derivative at that point</th></tr></thead>
+    <tbody id="c-table"></tbody>
+  </table></div>
+  <figcaption>The <span class="sw c1"></span>interval on \(x\) is stretched into the <span class="sw c2"></span>interval on \(u\), then into the <span class="sw c3"></span>interval on \(y\). Shrink \(\Delta x\): each measured ratio approaches the derivative of its link, and the overall ratio approaches their product.</figcaption>
+</figure>
+
+<div class="derive">
+  <div class="t">Derivation: the chain rule</div>
+  <div class="step"><p>Small changes multiply through the chain (this is just fraction arithmetic, as long as \(\Delta u\ne0\)):</p>\[\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}\]</div>
+  <div class="step"><p>As \(\Delta x\to 0\), also \(\Delta u\to0\), and each fraction becomes a derivative.</p></div>
+  <div class="step last">\[\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}\]<p>In words: differentiate the outside (leaving the inside alone), then multiply by the derivative of the inside.</p></div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+
+<div class="prose">
+<p>Example: \(y=(3x^2+1)^5\). Let \(u=3x^2+1\), so \(y=u^5\). Then \(\dfrac{dy}{du}=5u^4\) and \(\dfrac{du}{dx}=6x\), giving \(\dfrac{dy}{dx}=30x(3x^2+1)^4\). Expanding the bracket first would take a page.</p>
+
+<h3>The quotient rule</h3>
+<p>Nothing new is needed. A quotient is a product with a negative power, so it follows from the two rules above.</p>
+</div>
+
+<div class="derive">
+  <div class="t">Derivation: the quotient rule</div>
+  <div class="step"><p>Write the quotient as a product:</p>\[y=\frac{u}{v}=u\cdot v^{-1}\]</div>
+  <div class="step"><p>Product rule, with the chain rule for \(v^{-1}\) (outside: power \(-1\); inside: \(v\)):</p>\[\frac{dy}{dx}=u\cdot\left(-v^{-2}\frac{dv}{dx}\right)+v^{-1}\frac{du}{dx}\]</div>
+  <div class="step last"><p>Put everything over \(v^2\):</p>\[\frac{d}{dx}\left(\frac uv\right)=\frac{v\dfrac{du}{dx}-u\dfrac{dv}{dx}}{v^2}\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+
+<details class="check"><summary>Check yourself: differentiate \(y=\dfrac{x}{x^2+1}\).</summary>
+<div>\(u=x,\ v=x^2+1\). Then \(\dfrac{dy}{dx}=\dfrac{(x^2+1)\cdot1-x\cdot2x}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}\).</div></details>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="special">
+<h2><span class="n">5</span>The special functions: eˣ, ln x, sin x, cos x</h2>
+<div class="prose">
+<h3>Where \(e\) comes from</h3>
+<p>Take any exponential \(f(x)=a^x\) and go back to first principles:</p>
+\[\frac{a^{x+h}-a^x}{h}=a^x\cdot\frac{a^h-1}{h}.\]
+<p>The second factor does not involve \(x\) at all. Its limit is just a number that depends on \(a\): it is the gradient of \(a^x\) at \(x=0\). So <strong>every exponential has a derivative proportional to itself</strong>. The question is which base makes the constant exactly \(1\).</p>
+</div>
+
+<figure class="fig">
+  <canvas id="cv-e" role="img" aria-label="Graph of a to the power x with its tangent at x equals 0, and the reference line y equals 1 plus x."></canvas>
+  <div class="controls">
+    <label><span class="l">Base a</span><input type="range" id="e-a" min="1.2" max="4" step="0.001" value="2"><output id="e-a-o">2</output></label>
+    <button id="e-set">Set a = e</button>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Gradient at 0, \(\frac{a^h-1}{h}\) with tiny \(h\)<b id="e-k">–</b></div>
+    <div>At x = 1: gradient ÷ height<b id="e-r">–</b></div>
+  </div>
+  <div class="msg" id="e-msg" aria-live="polite"></div>
+  <figcaption><span class="sw c1"></span>\(y=a^x\), <span class="sw c2"></span>its tangent at \(x=0\), <span class="sw dash"></span>the line \(y=1+x\) (gradient exactly 1). Slide \(a\) until the tangent sits on the dashed line. The ratio “gradient ÷ height” is the same at every point, which is the proportionality above.</figcaption>
+</figure>
+
+<div class="key">
+<p><strong>Definition of \(e\).</strong> \(e\approx 2.71828\) is the base for which \(\displaystyle\lim_{h\to0}\frac{e^h-1}{h}=1\). Therefore</p>
+\[\frac{d}{dx}e^x=e^x,\qquad\text{and by the chain rule}\qquad \frac{d}{dx}e^{kx}=k\,e^{kx}.\]
+</div>
+
+<div class="prose">
+<h3>Natural logarithm: the reflection</h3>
+<p>\(\ln x\) undoes \(e^x\), so its graph is the reflection of \(y=e^x\) in the line \(y=x\). Reflecting swaps rise and run, so gradients turn upside down.</p>
+</div>
+
+<figure class="fig">
+  <canvas id="cv-ln" class="drag" role="img" aria-label="Graphs of e to the x and ln x, reflected in the line y equals x, with matching tangent lines at mirror-image points."></canvas>
+  <div class="controls">
+    <label><span class="l">p</span><input type="range" id="ln-p" min="-2" max="1.3" step="0.01" value="0.5"><output id="ln-p-o">0.5</output></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><span class="sw c1"></span>Point on \(e^x\)<b id="ln-A">–</b></div>
+    <div>Gradient there \(=e^p\)<b id="ln-mA">–</b></div>
+    <div><span class="sw c2"></span>Mirror point on \(\ln x\)<b id="ln-B">–</b></div>
+    <div>Gradient there \(=1/x\)<b id="ln-mB">–</b></div>
+  </div>
+  <figcaption>The point \((p,\,e^p)\) on \(y=e^x\) reflects to \((e^p,\,p)\) on \(y=\ln x\). Their gradients are reciprocals, and at the mirror point \(x=e^p\), so the gradient of \(\ln x\) is \(\frac1x\).</figcaption>
+</figure>
+
+<div class="derive">
+  <div class="t">Derivation: \(\frac{d}{dx}\ln x\) with the chain rule</div>
+  <div class="step"><p>Start from the defining property, true for all \(x>0\):</p>\[e^{\ln x}=x\]</div>
+  <div class="step"><p>Differentiate both sides. On the left use the chain rule (outside: \(e^{(\cdot)}\), inside: \(\ln x\)):</p>\[e^{\ln x}\cdot\frac{d}{dx}(\ln x)=1\]</div>
+  <div class="step last"><p>But \(e^{\ln x}=x\), so</p>\[\frac{d}{dx}\ln x=\frac1x\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+
+<div class="prose">
+<h3>Sine and cosine: one key limit</h3>
+<p>The derivative of \(\sin x\) rests on a single fact: for a small angle \(h\) (in <strong>radians</strong>), \(\sin h\approx h\). On the unit circle, the arc of length \(h\) is trapped between the vertical segment \(\sin h\) and the tangent segment \(\tan h\).</p>
+</div>
+
+<figure class="fig">
+  <canvas id="cv-circ" role="img" aria-label="Unit circle showing an angle h, the vertical segment sine h, the arc of length h, and the tangent segment tan h."></canvas>
+  <div class="controls">
+    <label><span class="l">Angle h</span><input type="range" id="ci-h" min="0.02" max="1" step="0.01" value="0.8"><output id="ci-h-o">0.8</output></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><span class="sw c1"></span>\(\sin h\)<b id="ci-s">–</b></div>
+    <div><span class="sw c2"></span>arc \(h\)<b id="ci-a">–</b></div>
+    <div><span class="sw c3"></span>\(\tan h\)<b id="ci-t">–</b></div>
+    <div>\(\frac{\sin h}{h}\)<b id="ci-r">–</b></div>
+    <div>\(\frac{\cos h-1}{h}\)<b id="ci-c">–</b></div>
+  </div>
+  <figcaption>Always \(\sin h \lt h \lt \tan h\). Divide through by \(\sin h\) and the ratio \(\frac{\sin h}{h}\) is squeezed between \(\cos h\) and \(1\), so as \(h\to0\) it is forced to \(1\). This only works in radians, which is why calculus always uses radians.</figcaption>
+</figure>
+
+<div class="derive">
+  <div class="t">Derivation: \(\frac{d}{dx}\sin x\)</div>
+  <div class="step"><p>First principles, using the compound angle identity \(\sin(x+h)=\sin x\cos h+\cos x\sin h\) (you don’t need to memorise this at SL; it is the reason the result holds):</p>\[\frac{\sin(x+h)-\sin x}{h}=\sin x\cdot\frac{\cos h-1}{h}+\cos x\cdot\frac{\sin h}{h}\]</div>
+  <div class="step"><p>From the circle, \(\dfrac{\sin h}{h}\to1\). For the other limit, multiply top and bottom by \(\cos h+1\) and use \(\cos^2h-1=-\sin^2h\):</p>\[\frac{\cos h-1}{h}=-\frac{\sin h}{h}\cdot\frac{\sin h}{\cos h+1}\to -1\cdot\frac{0}{2}=0\]</div>
+  <div class="step last"><p>So the first term vanishes and the second becomes \(\cos x\):</p>\[\frac{d}{dx}\sin x=\cos x\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+
+<div class="derive">
+  <div class="t">Derivation: \(\frac{d}{dx}\cos x\), no new limits needed</div>
+  <div class="step"><p>Cosine is sine shifted left by a quarter turn:</p>\[\cos x=\sin\!\left(x+\tfrac{\pi}{2}\right)\]</div>
+  <div class="step"><p>Chain rule (the inside \(x+\frac\pi2\) has derivative \(1\)):</p>\[\frac{d}{dx}\cos x=\cos\!\left(x+\tfrac{\pi}{2}\right)\]</div>
+  <div class="step last"><p>A quarter-turn shift of cosine is minus sine, so</p>\[\frac{d}{dx}\cos x=-\sin x\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+
+<details class="check"><summary>Check yourself: differentiate \(y=e^{3x}\sin x\) and \(y=\ln(x^2+1)\).</summary>
+<div>First: product rule, \(3e^{3x}\sin x+e^{3x}\cos x\). Second: chain rule, \(\dfrac{1}{x^2+1}\cdot 2x=\dfrac{2x}{x^2+1}\).</div></details>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="tangent">
+<h2><span class="n">6</span>Tangents and normals</h2>
+<div class="prose">
+<p>The tangent at \(x=a\) passes through \((a,f(a))\) with gradient \(m=f'(a)\). The <strong>normal</strong> is the line through the same point at right angles to it.</p>
+<p>Why is the normal’s gradient \(-\frac1m\)? A direction “1 across, \(m\) up” rotated by 90° becomes “\(m\) back, 1 up”, which has gradient \(\frac{1}{-m}\). So perpendicular gradients multiply to \(-1\).</p>
+</div>
+<figure class="fig">
+  <canvas id="cv-tan" class="drag" role="img" aria-label="A cubic curve with the tangent and normal lines at a movable point, drawn at true right angles."></canvas>
+  <div class="controls">
+    <label><span class="l">a</span><input type="range" id="t-a" min="-3" max="3" step="0.01" value="1.8"><output id="t-a-o">1.8</output></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Point<b id="t-pt">–</b></div>
+    <div><span class="sw c2"></span>Tangent<b id="t-eq1">–</b></div>
+    <div><span class="sw c3"></span>Normal<b id="t-eq2">–</b></div>
+  </div>
+  <figcaption>\(f(x)=\tfrac14x^3-x+\tfrac12\), drawn with equal scales on both axes so right angles look right. At a stationary point the tangent is horizontal and the normal is vertical (\(x=a\)).</figcaption>
+</figure>
+<div class="key">
+<p><strong>Method.</strong> Find the point \((x_1,y_1)\) and the gradient \(m=f'(x_1)\). Then</p>
+\[\text{tangent: } y-y_1=m(x-x_1),\qquad \text{normal: } y-y_1=-\frac1m(x-x_1).\]
+</div>
+<details class="check"><summary>Check yourself: tangent and normal to \(y=x^2\) at \(x=1\).</summary>
+<div>Point \((1,1)\), \(m=2\). Tangent \(y=2x-1\). Normal \(y-1=-\frac12(x-1)\), so \(y=-\frac12x+\frac32\).</div></details>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="shape">
+<h2><span class="n">7</span>The shape of a graph</h2>
+<div class="prose">
+<p>Section 3 showed that \(f'\) tells you whether \(f\) goes up or down. Differentiate again and \(f''\) tells you how \(f'\) changes, which is how the curve <em>bends</em>. Change the cubic below and watch all three graphs together.</p>
+</div>
+<figure class="fig">
+  <div class="stack">
+    <canvas id="cv-s0" class="drag" role="img" aria-label="Graph of the cubic f, with increasing regions tinted and turning points marked."></canvas>
+    <canvas id="cv-s1" role="img" aria-label="Graph of the first derivative."></canvas>
+    <canvas id="cv-s2" role="img" aria-label="Graph of the second derivative, with concave-up regions tinted."></canvas>
+  </div>
+  <div class="controls">
+    <label><span class="l">a (x³)</span><input type="range" id="s-a" min="-1.5" max="1.5" step="0.05" value="1"><output id="s-a-o">1</output></label>
+    <label><span class="l">b (x²)</span><input type="range" id="s-b" min="-3" max="3" step="0.1" value="0"><output id="s-b-o">0</output></label>
+    <label><span class="l">c (x)</span><input type="range" id="s-c" min="-6" max="6" step="0.1" value="-3"><output id="s-c-o">−3</output></label>
+    <label><span class="l">d</span><input type="range" id="s-d" min="-5" max="5" step="0.1" value="0"><output id="s-d-o">0</output></label>
+    <label><span class="l">Cursor x</span><input type="range" id="s-x" min="-4" max="4" step="0.01" value="-2"></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>\(f(x)=ax^3+bx^2+cx+d\)<b id="s-eq">–</b></div>
+    <div>At the cursor, \(f'\)<b id="s-r1">–</b></div>
+    <div>At the cursor, \(f''\)<b id="s-r2">–</b></div>
+  </div>
+  <ul class="plain" id="s-list" style="font-family:var(--sans);font-size:.95rem;margin:.8rem 0 0"></ul>
+  <figcaption>Top: <span class="sw c1"></span>\(f\), with <span class="sw t1"></span>tint where \(f\) is increasing. Middle: <span class="sw c2"></span>\(f'\). Bottom: <span class="sw c3"></span>\(f''\), with <span class="sw t3"></span>tint where \(f\) is concave up. Drag across the top graph to move the cursor.</figcaption>
+</figure>
+
+<div class="key">
+<p><strong>Reading derivatives.</strong></p>
+<p>\(f'(x)\gt 0\): \(f\) increasing. \(f'(x)\lt 0\): \(f\) decreasing. \(f'(x)=0\): stationary point.</p>
+<p>\(f''(x)\gt 0\): concave up (bends like a cup, gradient increasing). \(f''(x)\lt 0\): concave down.</p>
+<p><strong>Second derivative test</strong> at a stationary point: \(f''\gt0\) gives a local minimum, \(f''\lt0\) a local maximum. If \(f''=0\) the test says nothing: check the sign of \(f'\) on either side instead.</p>
+<p><strong>Point of inflection</strong>: where the concavity changes, so \(f''\) changes sign. \(f''=0\) alone is not enough: \(y=x^4\) has \(f''(0)=0\) but is a cup on both sides.</p>
+</div>
+
+<details class="check"><summary>Check yourself: what kind of point does \(y=x^3\) have at \(x=0\)?</summary>
+<div>\(f'(0)=0\), so it is stationary. \(f''(x)=6x\) changes sign at 0, so it is also a point of inflection: a <em>stationary point of inflection</em>. Set \(a=1,\ b=0,\ c=0\) above to see it.</div></details>
+</section>
+
+<!-- 8 -->
+<section class="ch" id="opt">
+<h2><span class="n">8</span>Optimisation</h2>
+<div class="prose">
+<p>The largest or smallest value of a quantity often sits where its graph is flat. Classic problem: cut equal squares of side \(x\) from the corners of a square sheet of side \(L\), fold up the sides, and make an open box. Which \(x\) gives the largest volume?</p>
+</div>
+<figure class="fig">
+  <div class="split">
+    <div><canvas id="cv-net" role="img" aria-label="Square sheet with corner squares of side x removed and fold lines dashed."></canvas></div>
+    <div><canvas id="cv-vol" class="drag" role="img" aria-label="Graph of volume against x with a tangent at the current x."></canvas></div>
+  </div>
+  <div class="controls">
+    <label><span class="l">Sheet L</span><input type="range" id="o-L" min="10" max="40" step="1" value="20"><output id="o-L-o">20</output></label>
+    <label><span class="l">Cut x</span><input type="range" id="o-x" min="0" max="10" step="0.05" value="1.5"><output id="o-x-o">1.5</output></label>
+    <button id="o-best">Jump to the maximum</button>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Volume \(V\)<b id="o-V">–</b></div>
+    <div>\(V'(x)=(L-2x)(L-6x)\)<b id="o-dV">–</b></div>
+    <div>Status<b id="o-st">–</b></div>
+  </div>
+  <figcaption>Left: the net, with <span class="sw t2"></span>corners removed and <span class="sw t1"></span>the base. Right: <span class="sw c1"></span>\(V(x)\) and its <span class="sw c2"></span>tangent. At the maximum the tangent is flat.</figcaption>
+</figure>
+<div class="derive">
+  <div class="t">Solving it with calculus</div>
+  <div class="step"><p>The base is \((L-2x)\) by \((L-2x)\) and the height is \(x\):</p>\[V(x)=x(L-2x)^2,\qquad 0\lt x\lt \tfrac L2\]</div>
+  <div class="step"><p>Product rule, with the chain rule on the square:</p>\[V'(x)=(L-2x)^2+x\cdot2(L-2x)(-2)=(L-2x)\big[(L-2x)-4x\big]=(L-2x)(L-6x)\]</div>
+  <div class="step"><p>\(V'(x)=0\) gives \(x=\frac L2\) (no box at all) or \(x=\frac L6\).</p></div>
+  <div class="step last"><p>Check: \(V''(x)=24x-8L\), so \(V''\!\left(\frac L6\right)=-4L\lt0\). A maximum, with \(V=\dfrac{2L^3}{27}\).</p></div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+<div class="prose">
+<p>The general method, which is a sequence you can follow on any optimisation question:</p>
+<ol class="steps">
+<li>Write the quantity to optimise in terms of <strong>one</strong> variable (use the constraint to eliminate the others).</li>
+<li>State the sensible domain.</li>
+<li>Differentiate and solve \(f'(x)=0\).</li>
+<li>Justify max or min: second derivative, sign of \(f'\) either side, or compare with the endpoints.</li>
+<li>Answer the question that was asked, with units.</li>
+</ol>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="kin">
+<h2><span class="n">9</span>Kinematics</h2>
+<div class="prose">
+<p>For something moving along a line, the derivative of position is velocity and the derivative of velocity is acceleration:</p>
+\[s(t)\ \xrightarrow{\ d/dt\ }\ v(t)=\frac{ds}{dt}\ \xrightarrow{\ d/dt\ }\ a(t)=\frac{dv}{dt}.\]
+<p>Below, a particle has \(s(t)=t^3-6t^2+9t\) metres after \(t\) seconds.</p>
+</div>
+<figure class="fig">
+  <canvas id="cv-track" role="img" aria-label="Number line showing the particle's position, with an arrow for its velocity."></canvas>
+  <canvas id="cv-kin" class="drag" style="margin-top:.6rem" role="img" aria-label="Graphs of displacement, velocity and acceleration against time."></canvas>
+  <div class="controls">
+    <label><span class="l">t</span><input type="range" id="k-t" min="0" max="5" step="0.01" value="0"><output id="k-t-o">0</output></label>
+    <button id="k-play">Play</button>
+    <label class="inline"><input type="checkbox" id="k-s" checked> <span class="sw c1"></span>s</label>
+    <label class="inline"><input type="checkbox" id="k-v" checked> <span class="sw c2"></span>v</label>
+    <label class="inline"><input type="checkbox" id="k-a"> <span class="sw c3"></span>a</label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Position \(s\)<b id="k-sv">–</b></div>
+    <div>Velocity \(v\)<b id="k-vv">–</b></div>
+    <div>Acceleration \(a\)<b id="k-av">–</b></div>
+    <div>Motion<b id="k-st">–</b></div>
+    <div>Displacement since t = 0<b id="k-disp">–</b></div>
+    <div>Distance travelled since t = 0<b id="k-dist">–</b></div>
+  </div>
+  <figcaption>The particle turns round when \(v=0\) (at \(t=1\) and \(t=3\)). It speeds up when \(v\) and \(a\) have the same sign and slows down when they differ. Distance counts every metre; displacement lets the backward motion cancel.</figcaption>
+</figure>
+<div class="key">
+<p><strong>Going backwards.</strong> Integration (Sections 10 to 12) reverses the arrows. Over \(t_1\le t\le t_2\):</p>
+\[\text{displacement}=\int_{t_1}^{t_2}v(t)\,dt,\qquad \text{distance travelled}=\int_{t_1}^{t_2}\lvert v(t)\rvert\,dt.\]
+</div>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="anti">
+<h2><span class="n">10</span>Undoing a derivative</h2>
+<div class="prose">
+<p>Suppose you know a function’s gradient everywhere, say \(f'(x)=2x\). What was \(f\)? \(x^2\) works. So do \(x^2+5\) and \(x^2-3\): adding a constant shifts the graph up or down without changing a single gradient. The answer is a whole family, \(x^2+C\).</p>
+</div>
+<figure class="fig">
+  <canvas id="cv-anti" class="click" role="img" aria-label="A field of short slope segments with a family of parallel antiderivative curves, one highlighted."></canvas>
+  <div class="controls">
+    <label class="inline">Gradient \(f'(x)\)
+      <select id="a-fn">
+        <option value="x2">2x</option>
+        <option value="cos">cos x</option>
+        <option value="cub">3x² − 3</option>
+      </select>
+    </label>
+    <label><span class="l">C</span><input type="range" id="a-C" min="-6" max="6" step="0.1" value="0"><output id="a-C-o">0</output></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Highlighted curve<b id="a-eq">–</b></div>
+    <div>Passes through<b id="a-pt">Click the graph to choose a point</b></div>
+  </div>
+  <figcaption>Each short segment shows the required gradient at that spot. Every curve in the family follows the segments. Click anywhere to pick the one curve through that point: that is what a <strong>boundary condition</strong> does.</figcaption>
+</figure>
+
+<div class="key">
+<p><strong>Indefinite integrals.</strong> Read each derivative rule backwards (always add \(+C\)):</p>
+\[\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\ \ (n\ne-1),\qquad \int\frac1x\,dx=\ln x+C\ \ (x\gt0),\]
+\[\int e^x\,dx=e^x+C,\qquad \int\cos x\,dx=\sin x+C,\qquad \int\sin x\,dx=-\cos x+C.\]
+<p>For a linear inside, divide by its coefficient: \(\displaystyle\int f(ax+b)\,dx=\frac1a F(ax+b)+C\). For example \(\int e^{3x}\,dx=\frac13e^{3x}+C\).</p>
+</div>
+<div class="prose">
+<p>Why \(n\ne-1\)? The power rule would divide by zero. The gap is filled exactly by \(\ln x\), whose derivative is \(x^{-1}\).</p>
+<p>Check any integral by differentiating your answer. If you get back the integrand, you’re right.</p>
+</div>
+<details class="check"><summary>Check yourself: find \(f\) if \(f'(x)=6x^2-4\) and \(f(1)=5\).</summary>
+<div>\(f(x)=2x^3-4x+C\). Then \(f(1)=2-4+C=5\), so \(C=7\) and \(f(x)=2x^3-4x+7\).</div></details>
+</section>
+
+<!-- 11 -->
+<section class="ch" id="riemann">
+<h2><span class="n">11</span>Area as a sum of slices</h2>
+<div class="prose">
+<p>Now the second big idea. To find the area under a curve, chop it into thin vertical strips, treat each as a rectangle (height \(f(x)\), width \(\Delta x\)), and add them up. More strips, better answer.</p>
+</div>
+<figure class="fig">
+  <canvas id="cv-rie" role="img" aria-label="Area under a curve approximated by rectangles or trapezia."></canvas>
+  <div class="controls">
+    <label class="inline">Function
+      <select id="r-fn">
+        <option value="sq">x²</option>
+        <option value="sin">sin x</option>
+        <option value="inv">1/x</option>
+      </select>
+    </label>
+    <label class="inline"><input type="radio" name="r-m" value="left" checked> Left</label>
+    <label class="inline"><input type="radio" name="r-m" value="right"> Right</label>
+    <label class="inline"><input type="radio" name="r-m" value="mid"> Midpoint</label>
+    <label class="inline"><input type="radio" name="r-m" value="trap"> Trapezium</label>
+  </div>
+  <div class="controls">
+    <label><span class="l">a</span><input type="range" id="r-a" min="0" max="3" step="0.01" value="0"><output id="r-a-o">0</output></label>
+    <label><span class="l">b</span><input type="range" id="r-b" min="0" max="3" step="0.01" value="3"><output id="r-b-o">3</output></label>
+    <label><span class="l">Strips n</span><input type="range" id="r-n" min="1" max="100" step="1" value="4"><output id="r-n-o">4</output></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Sum of strips<b id="r-sum">–</b></div>
+    <div>Exact area \(\int_a^b f(x)\,dx\)<b id="r-ex">–</b></div>
+    <div>Error<b id="r-err">–</b></div>
+  </div>
+  <figcaption>Strips <span class="sw t1"></span>above the axis count as positive, strips <span class="sw t2"></span>below count as negative. Increase \(n\): every method closes in on the same exact value.</figcaption>
+</figure>
+<div class="key">
+<p><strong>The integral sign is a stretched S, for “sum”.</strong> As the number of strips grows without limit,</p>
+\[\sum f(x)\,\Delta x\ \longrightarrow\ \int_a^b f(x)\,dx.\]
+<p>The \(dx\) is the width of a strip; \(f(x)\,dx\) is the area of one strip.</p>
+</div>
+<div class="prose"><p>The exact values in the readout came from a shortcut, not from adding up infinitely many strips. That shortcut is the most important result in the course.</p></div>
+</section>
+
+<!-- 12 -->
+<section class="ch" id="ftc">
+<h2><span class="n">12</span>The fundamental theorem</h2>
+<div class="prose">
+<p>Let \(A(x)\) be the area under \(y=f(t)\) from a fixed start up to \(x\). Push \(x\) to the right a little and \(A\) grows by one thin strip, of height \(f(x)\). So the rate at which the area grows is the height of the curve. Drag below and compare the height of the top graph with the gradient of the bottom one.</p>
+</div>
+<figure class="fig">
+  <div class="stack">
+    <canvas id="cv-f1" class="drag" role="img" aria-label="Graph of f with the area from 0 to x shaded."></canvas>
+    <canvas id="cv-f2" role="img" aria-label="Graph of the accumulated area A of x, with a tangent at x."></canvas>
+  </div>
+  <div class="controls">
+    <label><span class="l">x</span><input type="range" id="f-x" min="0" max="5" step="0.01" value="0.6"><output id="f-x-o">0.6</output></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Height \(f(x)\)<b id="f-h">–</b></div>
+    <div>Gradient of \(A\) at \(x\)<b id="f-m">–</b></div>
+    <div>Signed area \(A(x)\)<b id="f-A">–</b></div>
+    <div>Total area (all counted positive)<b id="f-T">–</b></div>
+  </div>
+  <figcaption>Top: <span class="sw c1"></span>\(f(t)=t^2-4t+3\), shaded from \(0\) to \(x\). Bottom: <span class="sw c2"></span>\(A(x)\). Where \(f\) dips below the axis, area is subtracted and \(A\) goes down.</figcaption>
+</figure>
+<div class="derive">
+  <div class="t">Derivation: the fundamental theorem of calculus</div>
+  <div class="step"><p>The extra area from \(x\) to \(x+h\) is a thin strip, almost a rectangle:</p>\[A(x+h)-A(x)\approx f(x)\cdot h\]</div>
+  <div class="step"><p>Divide by \(h\) and let \(h\to0\). The approximation becomes exact:</p>\[A'(x)=\lim_{h\to0}\frac{A(x+h)-A(x)}{h}=f(x)\]</div>
+  <div class="step"><p>So \(A\) is an antiderivative of \(f\). Any antiderivative \(F\) differs from \(A\) only by a constant: \(A(x)=F(x)+C\).</p></div>
+  <div class="step last"><p>The area from \(a\) to \(b\) is \(A(b)-A(a)\), and the \(C\) cancels:</p>\[\int_a^b f(x)\,dx=F(b)-F(a)=\Big[F(x)\Big]_a^b\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+<div class="prose">
+<p>Differentiation and integration are inverse processes. Adding up slices can be done by antidifferentiating.</p>
+<p>Example: \(\displaystyle\int_0^3x^2\,dx=\Big[\tfrac{x^3}{3}\Big]_0^3=9-0=9\), the exact value from the Riemann sums.</p>
+<p>Two cautions. A definite integral gives <strong>signed</strong> area: regions below the axis count as negative. For the actual area, split at the \(x\)-intercepts or integrate \(\lvert f(x)\rvert\). And on Paper 2 you may evaluate definite integrals with your GDC; on Paper 1 you need \(F(b)-F(a)\).</p>
+</div>
+<details class="check"><summary>Check yourself: find the total area between \(y=t^2-4t+3\) and the axis for \(0\le t\le 3\).</summary>
+<div>Roots at \(1\) and \(3\). \(\int_0^1=\frac43\), \(\int_1^3=-\frac43\). Total area \(\frac43+\frac43=\frac83\), while the signed integral is \(0\). Set \(x=3\) above to see both.</div></details>
+</section>
+
+<!-- 13 -->
+<section class="ch" id="areas">
+<h2><span class="n">13</span>Areas between curves and the reverse chain rule</h2>
+<div class="prose">
+<h3>Area between two curves</h3>
+<p>Each thin strip between the curves has height (top \(-\) bottom). Add them up between the intersection points:</p>
+\[\text{Area}=\int_a^b\big(f(x)-g(x)\big)\,dx\quad\text{where } f(x)\ge g(x) \text{ on } [a,b].\]
+<p>Notice this works even when part of the region is below the \(x\)-axis: the strip heights are still positive.</p>
+</div>
+<figure class="fig">
+  <canvas id="cv-area" role="img" aria-label="Region between the parabola y equals x squared and the line y equals x plus k, shaded."></canvas>
+  <div class="controls">
+    <label><span class="l">k</span><input type="range" id="ar-k" min="-0.2" max="4" step="0.05" value="2"><output id="ar-k-o">2</output></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div>Intersections<b id="ar-x">–</b></div>
+    <div>Area \(\int (x+k-x^2)\,dx\)<b id="ar-A">–</b></div>
+  </div>
+  <figcaption><span class="sw c1"></span>\(y=x+k\) (top) and <span class="sw c2"></span>\(y=x^2\) (bottom). Solve \(x^2=x+k\) for the limits, then integrate top minus bottom. With \(k=2\): \(\int_{-1}^{2}(x+2-x^2)\,dx=4.5\).</figcaption>
+</figure>
+
+<div class="prose">
+<h3>Integration by inspection (reverse chain rule)</h3>
+<p>The chain rule says \(\dfrac{d}{dx}f\big(g(x)\big)=f'\big(g(x)\big)\,g'(x)\). Reading it backwards gives an integration rule: if the integrand is “a function of \(g(x)\), multiplied by \(g'(x)\)”, you can integrate it at sight.</p>
+</div>
+<div class="key">
+\[\int f'\big(g(x)\big)\,g'(x)\,dx=f\big(g(x)\big)+C\]
+<p>The tell-tale sign: the derivative of the inside is sitting outside (possibly up to a constant multiple, which you can adjust).</p>
+</div>
+<div class="derive">
+  <div class="t">Three examples</div>
+  <div class="step"><p>The inside is \(x^2+1\); its derivative \(2x\) is present:</p>\[\int 2x(x^2+1)^4\,dx=\frac{(x^2+1)^5}{5}+C\]</div>
+  <div class="step"><p>The inside is \(x^2\); its derivative is \(2x\), but only \(x\) is present, so compensate with \(\tfrac12\):</p>\[\int x\,e^{x^2}\,dx=\tfrac12e^{x^2}+C\]</div>
+  <div class="step last"><p>Derivative over function gives a logarithm (from \(\frac{d}{dx}\ln g(x)=\frac{g'(x)}{g(x)}\)):</p>\[\int\frac{2x}{x^2+1}\,dx=\ln(x^2+1)+C\]</div>
+  <div class="derive-ctl"><button class="next">Show next step</button><button class="all ghost">Show all</button></div>
+</div>
+<div class="prose">
+<p>Formally this is <strong>substitution</strong>: let \(u=g(x)\), so \(du=g'(x)\,dx\), and the integral becomes \(\int f'(u)\,du\). For definite integrals you can change the limits into \(u\)-values and never go back to \(x\).</p>
+</div>
+<details class="check"><summary>Check yourself: find \(\displaystyle\int \cos x\,\sin^3x\,dx\).</summary>
+<div>Inside \(\sin x\), with derivative \(\cos x\) present. So \(\int\sin^3x\cos x\,dx=\frac{\sin^4x}{4}+C\). Differentiate to check.</div></details>
+</section>
+
+<!-- reference -->
+<section class="ch" id="ref">
+<h2><span class="n">∑</span>Reference sheet</h2>
+<div class="prose"><p>Everything above, compressed. Most of these results appear in the IB formula booklet; the point of this page is that you also know where each one comes from.</p></div>
+<div class="refgrid">
+  <div class="refcard"><h3>Derivatives</h3>
+    <table>
+      <tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td></tr>
+      <tr><td>\(e^x\)</td><td>\(e^x\)</td></tr>
+      <tr><td>\(\ln x\)</td><td>\(\dfrac1x\)</td></tr>
+      <tr><td>\(\sin x\)</td><td>\(\cos x\)</td></tr>
+      <tr><td>\(\cos x\)</td><td>\(-\sin x\)</td></tr>
+    </table></div>
+  <div class="refcard"><h3>Rules</h3>
+    <p>Definition: \(f'(x)=\displaystyle\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\)</p>
+    <p>Chain: \(\dfrac{dy}{dx}=\dfrac{dy}{du}\cdot\dfrac{du}{dx}\)</p>
+    <p>Product: \(\dfrac{d}{dx}(uv)=u\dfrac{dv}{dx}+v\dfrac{du}{dx}\)</p>
+    <p>Quotient: \(\dfrac{d}{dx}\left(\dfrac uv\right)=\dfrac{v\frac{du}{dx}-u\frac{dv}{dx}}{v^2}\)</p></div>
+  <div class="refcard"><h3>Integrals</h3>
+    <table>
+      <tr><td>\(\int x^n\,dx\)</td><td>\(\dfrac{x^{n+1}}{n+1}+C,\ n\ne-1\)</td></tr>
+      <tr><td>\(\int \frac1x\,dx\)</td><td>\(\ln x+C\)</td></tr>
+      <tr><td>\(\int e^x\,dx\)</td><td>\(e^x+C\)</td></tr>
+      <tr><td>\(\int \sin x\,dx\)</td><td>\(-\cos x+C\)</td></tr>
+      <tr><td>\(\int \cos x\,dx\)</td><td>\(\sin x+C\)</td></tr>
+      <tr><td>\(\int f(ax+b)\,dx\)</td><td>\(\frac1aF(ax+b)+C\)</td></tr>
+    </table></div>
+  <div class="refcard"><h3>Lines and shape</h3>
+    <p>Tangent: \(y-y_1=m(x-x_1)\), \(m=f'(x_1)\)</p>
+    <p>Normal: gradient \(-\dfrac1m\)</p>
+    <p>\(f'\gt0\) increasing, \(f'\lt0\) decreasing, \(f'=0\) stationary</p>
+    <p>\(f''\gt0\) concave up / minimum; \(f''\lt0\) concave down / maximum</p>
+    <p>Inflection: \(f''\) changes sign</p></div>
+  <div class="refcard"><h3>Areas</h3>
+    <p>\(\displaystyle\int_a^b f(x)\,dx=F(b)-F(a)\)</p>
+    <p>Area under curve: \(\displaystyle\int_a^b \lvert y\rvert\,dx\)</p>
+    <p>Between curves: \(\displaystyle\int_a^b \big(f(x)-g(x)\big)\,dx\), \(f\ge g\)</p>
+    <p>Reverse chain: \(\displaystyle\int f'\big(g(x)\big)g'(x)\,dx=f\big(g(x)\big)+C\)</p></div>
+  <div class="refcard"><h3>Kinematics</h3>
+    <p>\(v=\dfrac{ds}{dt},\qquad a=\dfrac{dv}{dt}=\dfrac{d^2s}{dt^2}\)</p>
+    <p>Displacement: \(\displaystyle\int_{t_1}^{t_2}v\,dt\)</p>
+    <p>Distance: \(\displaystyle\int_{t_1}^{t_2}\lvert v\rvert\,dt\)</p>
+    <p>Speeding up when \(v\) and \(a\) share a sign.</p></div>
+</div>
+<footer>Graphs are drawn from exact formulas; readouts are rounded. Angles are in radians throughout.</footer>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT='"Atkinson Hyperlegible", system-ui, sans-serif';
+function fmt(v,d=3){if(!isFinite(v))return 'undefined';let s=Number(v).toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');if(/^-0$/.test(s))s='0';return s.replace('-','−');}
+function nice(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const m=r/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+class Plot{
+  constructor(cv,o={}){this.cv=cv;this.o=Object.assign({aspect:.6,minH:200,maxH:460,labels:true},o);this.ctx=cv.getContext('2d');this.setRange(o.x||[-1,1],o.y||[-1,1]);this.w=600;this.h=360;}
+  setRange(x,y){this.x0=x[0];this.x1=x[1];this.y0=y[0];this.y1=y[1];}
+  size(){const w=this.cv.parentElement.clientWidth||600;let h=Math.round(w*this.o.aspect);h=clamp(h,this.o.minH,this.o.maxH);const d=window.devicePixelRatio||1;
+    const W=Math.round(w*d),H=Math.round(h*d);if(this.cv.width!==W||this.cv.height!==H){this.cv.width=W;this.cv.height=H;}
+    this.cv.style.height=h+'px';this.ctx.setTransform(d,0,0,d,0,0);this.w=w;this.h=h;}
+  X(x){return (x-this.x0)/(this.x1-this.x0)*this.w}
+  Y(y){return this.h-(y-this.y0)/(this.y1-this.y0)*this.h}
+  ix(px){return this.x0+px/this.w*(this.x1-this.x0)}
+  iy(py){return this.y0+(this.h-py)/this.h*(this.y1-this.y0)}
+  clear(){this.size();const c=this.ctx;c.fillStyle=cssv('--surface');c.fillRect(0,0,this.w,this.h);}
+  begin(){this.clear();if(this.o.equal!==undefined){const span=(this.x1-this.x0)*this.h/this.w;this.y0=this.o.equal-span/2;this.y1=this.o.equal+span/2;}this.grid();}
+  grid(){const c=this.ctx,w=this.w,h=this.h;const sx=nice((this.x1-this.x0)/Math.max(3,w/75)),sy=nice((this.y1-this.y0)/Math.max(3,h/55));
+    c.lineWidth=1;c.strokeStyle=cssv('--grid');c.beginPath();
+    for(let i=Math.ceil(this.x0/sx);i*sx<=this.x1;i++){const px=Math.round(this.X(i*sx))+.5;c.moveTo(px,0);c.lineTo(px,h);}
+    for(let i=Math.ceil(this.y0/sy);i*sy<=this.y1;i++){const py=Math.round(this.Y(i*sy))+.5;c.moveTo(0,py);c.lineTo(w,py);}
+    c.stroke();
+    c.strokeStyle=cssv('--axis');c.lineWidth=1.3;c.beginPath();
+    if(this.y0<=0&&this.y1>=0){const py=Math.round(this.Y(0))+.5;c.moveTo(0,py);c.lineTo(w,py);}
+    if(this.x0<=0&&this.x1>=0){const px=Math.round(this.X(0))+.5;c.moveTo(px,0);c.lineTo(px,h);}
+    c.stroke();
+    if(!this.o.labels)return;
+    c.fillStyle=cssv('--muted');c.font='12px '+FONT;
+    const dx=Math.max(0,-Math.floor(Math.log10(sx)+1e-9)),dy=Math.max(0,-Math.floor(Math.log10(sy)+1e-9));
+    const ay=clamp(this.Y(0),0,h-17);c.textAlign='left';c.textBaseline='top';
+    for(let i=Math.ceil(this.x0/sx);i*sx<=this.x1;i++){if(i===0)continue;const px=this.X(i*sx);if(px<4||px>w-24)continue;c.fillText(fmt(i*sx,dx),px+3,ay+3);}
+    const ax=clamp(this.X(0),0,w-40);c.textBaseline='bottom';
+    for(let i=Math.ceil(this.y0/sy);i*sy<=this.y1;i++){if(i===0)continue;const py=this.Y(i*sy);if(py<14||py>h-4)continue;c.fillText(fmt(i*sy,dy),ax+4,py-2);}
+  }
+  fn(f,col,lw=2.5,o={}){const c=this.ctx;c.save();c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='round';c.lineCap='round';if(o.dash)c.setLineDash(o.dash);if(o.alpha)c.globalAlpha=o.alpha;
+    c.beginPath();let pen=false,prev=null;const a=o.from??this.x0,b=o.to??this.x1;const N=Math.max(2,Math.ceil(Math.abs(this.X(b)-this.X(a))));
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;const y=f(x);const py=this.Y(y);
+      if(!isFinite(y)||Math.abs(py)>1e5){pen=false;continue;}
+      if(pen&&Math.abs(py-prev)>this.h*1.5)pen=false;
+      if(!pen){c.moveTo(this.X(x),py);pen=true;}else c.lineTo(this.X(x),py);prev=py;}
+    c.stroke();c.restore();}
+  line(x1,y1,x2,y2,col,lw=2,dash){const c=this.ctx;c.save();c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(this.X(x1),this.Y(y1));c.lineTo(this.X(x2),this.Y(y2));c.stroke();c.restore();}
+  dot(x,y,col,r=5){if(!isFinite(y))return;const c=this.ctx;c.save();c.fillStyle=col;c.strokeStyle=cssv('--surface');c.lineWidth=2;c.beginPath();c.arc(this.X(x),this.Y(y),r,0,7);c.fill();c.stroke();c.restore();}
+  ring(x,y,col,r=6){if(!isFinite(y))return;const c=this.ctx;c.save();c.strokeStyle=col;c.fillStyle=cssv('--surface');c.lineWidth=2.5;c.beginPath();c.arc(this.X(x),this.Y(y),r,0,7);c.fill();c.stroke();c.restore();}
+  text(s,x,y,col,o={}){label(this.ctx,s,this.X(x)+(o.dx||0),this.Y(y)+(o.dy||0),col,o);}
+  fillBetween(f,g,a,b,col){if(b<=a)return;const c=this.ctx,N=Math.max(2,Math.ceil(this.X(b)-this.X(a)));c.save();c.fillStyle=col;c.beginPath();
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;const px=this.X(x),py=this.Y(f(x));i?c.lineTo(px,py):c.moveTo(px,py);}
+    for(let i=N;i>=0;i--){const x=a+(b-a)*i/N;c.lineTo(this.X(x),this.Y(g(x)));}
+    c.closePath();c.fill();c.restore();}
+  bands(pred,col){const c=this.ctx;c.save();c.fillStyle=col;let start=-1;for(let px=0;px<=this.w;px++){const on=px<this.w&&pred(this.ix(px+.5));if(on&&start<0)start=px;if(!on&&start>=0){c.fillRect(start,0,px-start,this.h);start=-1;}}c.restore();}
+}
+function label(c,s,px,py,col,o={}){c.save();c.font=(o.bold?'700 ':'')+(o.size||13)+'px '+FONT;c.textAlign=o.align||'left';c.textBaseline=o.base||'middle';c.lineJoin='round';c.strokeStyle=cssv('--surface');c.lineWidth=4;c.strokeText(s,px,py);c.fillStyle=col;c.fillText(s,px,py);c.restore();}
+
+function onDrag(cv,cb){let on=false;const go=e=>{const r=cv.getBoundingClientRect();cb(e.clientX-r.left,e.clientY-r.top);};
+  cv.addEventListener('pointerdown',e=>{on=true;try{cv.setPointerCapture(e.pointerId);}catch(_){};go(e);});
+  cv.addEventListener('pointermove',e=>{if(on)go(e);});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{on=false;}));}
+
+const draws=[];function reg(fn){draws.push(fn);fn();}
+let rq=0;function redrawAll(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>draws.forEach(d=>{try{d();}catch(e){console.error(e);}}));}
+addEventListener('resize',redrawAll);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redrawAll);
+const out=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+function animate(dur,step,done){if(reduce){step(1);done&&done();return;}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur);step(p);if(p<1)requestAnimationFrame(f);else done&&done();};requestAnimationFrame(f);}
+const C=n=>cssv(n);
+
+/* ---------- Hero: zoom ---------- */
+(()=>{const cv=$('#cv-zoom');const P=new Plot(cv,{aspect:.5,minH:240,maxH:400,labels:false});
+  const f=x=>Math.sin(2*x)+0.25*x*x,df=x=>2*Math.cos(2*x)+0.5*x;const zk=$('#zoom-k'),za=$('#zoom-a');
+  function draw(){const k=Math.pow(10,+zk.value),a=+za.value;P.size();const half=3/k,ar=P.h/P.w;
+    P.setRange([a-half,a+half],[f(a)-half*ar,f(a)+half*ar]);P.begin();
+    P.fn(x=>f(a)+df(a)*(x-a),C('--muted'),1.6,{dash:[7,6]});P.fn(f,C('--c1'),4);P.dot(a,f(a),C('--ink'),6);
+    let dev=0;for(let i=0;i<=300;i++){const x=a-half+2*half*i/300;dev=Math.max(dev,Math.abs(f(x)-f(a)-df(a)*(x-a)));}
+    const pct=dev/(2*half*ar)*100;
+    out('zoom-out','×'+(k<10?fmt(k,1):Math.round(k).toLocaleString('en')));
+    out('zoom-w',fmt(2*half,k>=100?5:3));
+    out('zoom-dev',(pct<0.01?'under 0.01':fmt(pct,pct<1?2:1))+'% of the window');
+    out('zoom-m',fmt(df(a),3));}
+  reg(draw);zk.addEventListener('input',draw);za.addEventListener('input',draw);
+  $('#zoom-play').onclick=()=>{const s=+zk.value;animate(4500*(1-s/3)+300,p=>{const e=p*p*(3-2*p);zk.value=s+(3-s)*e;draw();});};
+  $('#zoom-reset').onclick=()=>{zk.value=0;draw();};
+})();
+
+/* ---------- 1: secant ---------- */
+(()=>{const cv=$('#cv-sec');const P=new Plot(cv,{x:[-3,3.6],y:[-1.5,9.5],aspect:.6,maxH:420});const f=x=>x*x;
+  const sa=$('#sec-a'),sh=$('#sec-h');
+  function draw(){const a=+sa.value;let h=+sh.value;if(Math.abs(h)<0.005)h=h<0?-0.005:0.005;const m=(f(a+h)-f(a))/h;
+    P.begin();P.fn(x=>f(a)+2*a*(x-a),C('--muted'),1.6,{dash:[6,5]});P.fn(x=>f(a)+m*(x-a),C('--c2'),2.5);P.fn(f,C('--c1'),3.5);
+    P.line(a,f(a),a+h,f(a),C('--muted'),1.5,[3,3]);P.line(a+h,f(a),a+h,f(a+h),C('--muted'),1.5,[3,3]);
+    P.dot(a,f(a),C('--ink'),6);P.dot(a+h,f(a+h),C('--c2'),6);
+    P.text('P',a,f(a),C('--ink'),{dx:-10,dy:-14,bold:true,align:'right'});P.text('Q',a+h,f(a+h),C('--c2'),{dx:10,dy:-12,bold:true});
+    if(Math.abs(h)>0.25)P.text('h',a+h/2,f(a),C('--muted'),{dy:12,align:'center'});
+    out('sec-a-o',fmt(a,1));out('sec-h-o',fmt(h,3));out('sec-m',fmt(m,4));
+    out('sec-alg',`2(${fmt(a,1)}) + ${fmt(h,3)} = ${fmt(2*a+h,4)}`);out('sec-t',fmt(2*a,4));
+    const hs=[1,0.5,0.1,0.01,0.001,-0.001,-0.01,-0.1];
+    $('#sec-table').innerHTML=hs.map(k=>`<tr><td>${fmt(k,3)}</td><td>${fmt(f(a+k),6)}</td><td>${fmt((f(a+k)-f(a))/k,4)}</td></tr>`).join('');}
+  reg(draw);sa.addEventListener('input',draw);sh.addEventListener('input',draw);
+  onDrag(cv,px=>{sh.value=clamp(P.ix(px)-(+sa.value),-2,2);draw();});
+})();
+
+/* ---------- 3: derivative function ---------- */
+(()=>{const cv1=$('#cv-d1');const top=new Plot(cv1,{aspect:.42,minH:180,maxH:330}),bot=new Plot($('#cv-d2'),{aspect:.34,minH:150,maxH:280});
+  const F={
+    sq:{f:x=>x*x,d:x=>2*x,x:[-3,3],y:[-1,9],dy:[-6.5,6.5],ans:'2x',lo:-2.8,hi:2.8},
+    cube:{f:x=>x*x*x,d:x=>3*x*x,x:[-2.2,2.2],y:[-8.5,8.5],dy:[-2,14],ans:'3x²',lo:-2,hi:2},
+    cub2:{f:x=>x*x*x-3*x,d:x=>3*x*x-3,x:[-2.6,2.6],y:[-5,5],dy:[-4,14],ans:'3x² − 3',lo:-2.4,hi:2.4},
+    sin:{f:Math.sin,d:Math.cos,x:[-6.6,6.6],y:[-1.6,1.6],dy:[-1.6,1.6],ans:'cos x',lo:-6.3,hi:6.3},
+    exp:{f:Math.exp,d:Math.exp,x:[-3,2.3],y:[-0.6,8.5],dy:[-0.6,8.5],ans:'eˣ, the same function',lo:-2.8,hi:2.1},
+    ln:{f:x=>x>0?Math.log(x):NaN,d:x=>x>0?1/x:NaN,x:[-0.4,6],y:[-3,2.4],dy:[-0.6,5.2],ans:'1/x',lo:0.2,hi:5.8}};
+  let key='sq',vis=[];const sel=$('#d-fn'),sx=$('#d-x'),rev=$('#d-rev');
+  function setFn(){key=sel.value;const c=F[key];sx.min=c.lo;sx.max=c.hi;sx.value=c.lo;vis=[];rev.checked=false;}
+  function draw(){const c=F[key],x=+sx.value,y=c.f(x),m=(c.f(x+1e-6)-c.f(x-1e-6))/2e-6;
+    const r=Math.round(x*20)/20;if(!vis.includes(r))vis.push(r);
+    top.setRange(c.x,c.y);top.begin();top.line(x,top.y0,x,top.y1,C('--rule'),1);
+    top.fn(t=>y+m*(t-x),C('--c2'),2.5);top.fn(c.f,C('--c1'),3.5);top.dot(x,y,C('--ink'),6);
+    top.text('f',c.x[0],c.y[1],C('--c1'),{dx:10,dy:14,bold:true,size:15});
+    bot.setRange(c.x,c.dy);bot.begin();bot.line(x,bot.y0,x,bot.y1,C('--rule'),1);
+    if(rev.checked)bot.fn(c.d,C('--c2'),2.5);
+    vis.forEach(v=>bot.dot(v,c.d(v),C('--c2'),2.6));bot.line(x,0,x,m,C('--c2'),2,[4,3]);bot.dot(x,m,C('--c2'),6.5);
+    bot.text('f′',c.x[0],c.dy[1],C('--c2'),{dx:10,dy:14,bold:true,size:15});
+    out('d-out-x',fmt(x,2));out('d-out-m',fmt(m,3));out('d-ans',rev.checked?'f′(x) = '+c.ans:'Tick the box to reveal it');}
+  setFn();reg(draw);
+  sel.addEventListener('change',()=>{setFn();draw();});sx.addEventListener('input',draw);rev.addEventListener('change',draw);
+  onDrag(cv1,px=>{sx.value=top.ix(px);draw();});
+  $('#d-sweep').onclick=()=>{const c=F[key];if(reduce){for(let i=0;i<=120;i++){sx.value=c.lo+(c.hi-c.lo)*i/120;draw();}return;}animate(3500,p=>{sx.value=c.lo+(c.hi-c.lo)*p;draw();});};
+})();
+
+/* ---------- 4: product rule ---------- */
+(()=>{const P=new Plot($('#cv-prod'),{aspect:.58,minH:250,maxH:400});const su=$('#p-u'),sv=$('#p-v'),sd=$('#p-d');
+  function draw(){P.clear();const c=P.ctx,w=P.w,h=P.h;const u=+su.value,v=+sv.value,s=+sd.value,du=s,dv=0.75*s;
+    const ox=46,oy=h-34;const sc=Math.min((w-ox-28)/6.6,(oy-22)/5.25);
+    const R=(x,y,ww,hh,fill)=>{const X=ox+x*sc,Y=oy-(y+hh)*sc;c.fillStyle=fill;c.fillRect(X,Y,ww*sc,hh*sc);c.strokeStyle=C('--ink');c.lineWidth=1.3;c.strokeRect(X,Y,ww*sc,hh*sc);};
+    R(0,0,u,v,C('--n0'));R(u,0,du,v,C('--c1a'));R(0,v,u,dv,C('--c2a'));R(u,v,du,dv,C('--c3a'));
+    const L=(s,x,y,col,o)=>label(c,s,ox+x*sc,oy-y*sc,col,o);
+    L('u v',u/2,v/2,C('--ink'),{align:'center',bold:true,size:16});
+    if(du*sc>34)L('v·Δu',u+du/2,v/2,C('--c1'),{align:'center',bold:true});
+    if(dv*sc>18)L('u·Δv',u/2,v+dv/2,C('--c2'),{align:'center',bold:true});
+    L('u = '+fmt(u,1),u/2,0,C('--ink'),{align:'center',base:'top',dy:0});
+    c.save();c.translate(ox-8,oy-v*sc/2);c.rotate(-Math.PI/2);label(c,'v = '+fmt(v,1),0,0,C('--ink'),{align:'center',base:'bottom'});c.restore();
+    if(du*sc>22)label(c,'Δu',ox+(u+du/2)*sc,oy+4,C('--c1'),{align:'center',base:'top'});
+    if(dv*sc>14)label(c,'Δv',ox-8,oy-(v+dv/2)*sc,C('--c2'),{align:'right'});
+    const a1=v*du,a2=u*dv,a3=du*dv;out('p-u-o',fmt(u,1));out('p-v-o',fmt(v,1));
+    out('p-a1',fmt(a1,4));out('p-a2',fmt(a2,4));out('p-a3',fmt(a3,5));out('p-share',fmt(a3/(a1+a2+a3)*100,2)+'%');}
+  reg(draw);[su,sv,sd].forEach(e=>e.addEventListener('input',draw));
+})();
+
+/* ---------- 4: chain rule ---------- */
+(()=>{const P=new Plot($('#cv-chain'),{aspect:.46,minH:250,maxH:330});const sx=$('#c-x'),sd=$('#c-d');
+  function draw(){P.clear();const c=P.ctx,w=P.w,h=P.h;const L=Math.min(96,w*.2),R=w-22;
+    const lines=[{y:h*.17,r:[0,2.5],t:.5,lab:'x',col:C('--c1')},{y:h*.5,r:[0,6.5],t:1,lab:'u = x²',col:C('--c2')},{y:h*.83,r:[-1.1,1.1],t:.5,lab:'y = sin u',col:C('--c3')}];
+    const map=(ln,v)=>L+(v-ln.r[0])/(ln.r[1]-ln.r[0])*(R-L);
+    const x=+sx.value,dx=+sd.value,u=x*x,u2=(x+dx)*(x+dx),y=Math.sin(u),y2=Math.sin(u2);
+    const ints=[[x,x+dx],[u,u2],[y,y2]];
+    c.save();c.setLineDash([4,4]);c.lineWidth=1.2;c.strokeStyle=C('--muted');
+    for(let i=0;i<2;i++){for(let j=0;j<2;j++){c.beginPath();c.moveTo(map(lines[i],ints[i][j]),lines[i].y+6);c.lineTo(map(lines[i+1],ints[i+1][j]),lines[i+1].y-6);c.stroke();}}
+    c.restore();
+    lines.forEach((ln,i)=>{c.strokeStyle=C('--axis');c.lineWidth=1.3;c.beginPath();c.moveTo(L,ln.y);c.lineTo(R,ln.y);c.stroke();
+      for(let k=Math.ceil(ln.r[0]/ln.t);k*ln.t<=ln.r[1]+1e-9;k++){const px=map(ln,k*ln.t);c.beginPath();c.moveTo(px,ln.y-4);c.lineTo(px,ln.y+4);c.stroke();label(c,fmt(k*ln.t,1),px,ln.y+16,C('--muted'),{align:'center',size:11});}
+      label(c,ln.lab,8,ln.y,ln.col,{bold:true,size:14});
+      const p1=map(ln,ints[i][0]),p2=map(ln,ints[i][1]);c.save();c.strokeStyle=ln.col;c.lineWidth=8;c.lineCap='butt';c.beginPath();c.moveTo(Math.min(p1,p2),ln.y);c.lineTo(Math.max(p1,p2,Math.min(p1,p2)+2),ln.y);c.stroke();c.restore();});
+    const du=u2-u,dy=y2-y;out('c-x-o',fmt(x,2));out('c-d-o',fmt(dx,3));
+    $('#c-table').innerHTML=
+      `<tr><td>x → u</td><td>Δu/Δx = ${fmt(du/dx,4)}</td><td>du/dx = 2x = ${fmt(2*x,4)}</td></tr>`+
+      `<tr><td>u → y</td><td>Δy/Δu = ${fmt(dy/du,4)}</td><td>dy/du = cos u = ${fmt(Math.cos(u),4)}</td></tr>`+
+      `<tr><td>x → y</td><td>Δy/Δx = ${fmt(dy/dx,4)}</td><td>product = ${fmt(2*x*Math.cos(u),4)}</td></tr>`;}
+  reg(draw);sx.addEventListener('input',draw);sd.addEventListener('input',draw);
+})();
+
+/* ---------- 5: e ---------- */
+(()=>{const P=new Plot($('#cv-e'),{x:[-2.5,2.5],y:[-0.6,6],aspect:.56,maxH:400});const sa=$('#e-a');
+  function draw(){const a=+sa.value,hh=1e-5,k=(Math.pow(a,hh)-1)/hh;P.begin();
+    P.fn(x=>1+x,C('--muted'),1.6,{dash:[7,6]});P.fn(x=>1+k*x,C('--c2'),2.5);P.fn(x=>Math.pow(a,x),C('--c1'),3.5);P.dot(0,1,C('--ink'),6);
+    P.text('y = '+fmt(a,3)+'ˣ',1.55,Math.pow(a,1.55),C('--c1'),{dx:-10,align:'right',bold:true});
+    const s1=(Math.pow(a,1+hh)-Math.pow(a,1-hh))/(2*hh);out('e-a-o',fmt(a,3));out('e-k',fmt(k,4));out('e-r',fmt(s1,4)+' ÷ '+fmt(a,4)+' = '+fmt(s1/a,4));
+    out('e-msg',Math.abs(a-Math.E)<0.004?'This is e ≈ 2.71828. The gradient at 0 is exactly 1, so eˣ is its own derivative.':k<1?'Gradient at 0 is less than 1: make a bigger.':'Gradient at 0 is more than 1: make a smaller.');}
+  reg(draw);sa.addEventListener('input',draw);
+  $('#e-set').onclick=()=>{const s=+sa.value;animate(900,p=>{sa.value=s+(Math.E-s)*p*p*(3-2*p);draw();},()=>{sa.value=Math.E;draw();});};
+})();
+
+/* ---------- 5: ln reflection ---------- */
+(()=>{const cv=$('#cv-ln');const P=new Plot(cv,{x:[-3,5.6],aspect:.6,maxH:420,equal:1.15});const sp=$('#ln-p');
+  function draw(){const p=+sp.value,ep=Math.exp(p);P.begin();
+    P.fn(x=>x,C('--muted'),1.5,{dash:[6,5]});P.fn(Math.exp,C('--c1'),3.5);P.fn(x=>x>0?Math.log(x):NaN,C('--c2'),3.5);
+    P.fn(x=>ep+ep*(x-p),C('--c1'),1.8,{from:p-1.1,to:p+1.1,dash:[5,4]});
+    const sB=1/ep;const span=1.1/Math.sqrt(1+sB*sB)*Math.sqrt(1+ep*ep);
+    P.fn(x=>p+sB*(x-ep),C('--c2'),1.8,{from:ep-span,to:ep+span,dash:[5,4]});
+    P.line(p,ep,ep,p,C('--muted'),1,[2,4]);P.dot(p,ep,C('--c1'),6);P.dot(ep,p,C('--c2'),6);
+    P.text('y = eˣ',-2.2,Math.exp(-2.2),C('--c1'),{dy:-14,bold:true});P.text('y = ln x',4.4,Math.log(4.4),C('--c2'),{dy:16,bold:true,align:'center'});P.text('y = x',3.6,3.6,C('--muted'),{dx:8});
+    out('ln-p-o',fmt(p,2));out('ln-A','('+fmt(p,2)+', '+fmt(ep,3)+')');out('ln-mA',fmt(ep,3));out('ln-B','('+fmt(ep,3)+', '+fmt(p,2)+')');out('ln-mB','1 ÷ '+fmt(ep,3)+' = '+fmt(1/ep,3));}
+  reg(draw);sp.addEventListener('input',draw);
+  onDrag(cv,px=>{sp.value=P.ix(px);draw();});
+})();
+
+/* ---------- 5: unit circle ---------- */
+(()=>{const P=new Plot($('#cv-circ'),{x:[-1.3,1.95],aspect:.6,maxH:420,equal:.62});const sh=$('#ci-h');
+  function draw(){const h=+sh.value;P.begin();const c=P.ctx,r=P.X(1)-P.X(0),cx=P.X(0),cy=P.Y(0);
+    c.save();c.strokeStyle=C('--axis');c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();c.restore();
+    const ch=Math.cos(h),sn=Math.sin(h),tn=Math.tan(h);
+    P.line(0,0,1,tn,C('--muted'),1.5);P.line(0,0,1,0,C('--muted'),1.5);
+    P.line(ch,0,ch,sn,C('--c1'),4.5);
+    c.save();c.strokeStyle=C('--c2');c.lineWidth=4.5;c.lineCap='round';c.beginPath();c.arc(cx,cy,r,0,-h,true);c.stroke();c.restore();
+    P.line(1,0,1,tn,C('--c3'),4.5);
+    P.dot(ch,sn,C('--ink'),5);P.dot(1,tn,C('--c3'),5);
+    P.text('sin h',ch,sn/2,C('--c1'),{dx:-8,align:'right',bold:true});P.text('h',Math.cos(h/2),Math.sin(h/2),C('--c2'),{dx:10,dy:-4,bold:true});
+    P.text('tan h',1,tn/2,C('--c3'),{dx:10,bold:true});P.text('1',.5,0,C('--muted'),{dy:12,align:'center'});
+    out('ci-h-o',fmt(h,2));out('ci-s',fmt(sn,4));out('ci-a',fmt(h,4));out('ci-t',fmt(tn,4));out('ci-r',fmt(sn/h,5));out('ci-c',fmt((ch-1)/h,5));}
+  reg(draw);sh.addEventListener('input',draw);
+})();
+
+/* ---------- 6: tangent & normal ---------- */
+(()=>{const cv=$('#cv-tan');const P=new Plot(cv,{x:[-3.6,3.6],aspect:.6,maxH:440,equal:.5});const sa=$('#t-a');
+  const f=x=>x*x*x/4-x+.5,df=x=>.75*x*x-1;
+  const eq=(m,c)=>`y = ${fmt(m,3)}x ${c<0?'−':'+'} ${fmt(Math.abs(c),3)}`;
+  function draw(){const a=+sa.value,y=f(a),m=df(a);P.begin();
+    P.fn(x=>y+m*(x-a),C('--c2'),2.5);
+    if(Math.abs(m)<1e-3)P.line(a,P.y0,a,P.y1,C('--c3'),2.5,[8,5]);else P.fn(x=>y-(x-a)/m,C('--c3'),2.5,{dash:[8,5]});
+    P.fn(f,C('--c1'),3.5);
+    const c=P.ctx,px=P.X(a),py=P.Y(y),k=P.w/(P.x1-P.x0);const t=[k,-m*k];const tl=Math.hypot(t[0],t[1]);const u=[t[0]/tl*11,t[1]/tl*11],n=[-u[1],u[0]];
+    c.save();c.strokeStyle=C('--ink');c.lineWidth=1.3;c.beginPath();c.moveTo(px+u[0],py+u[1]);c.lineTo(px+u[0]-n[0],py+u[1]-n[1]);c.lineTo(px-n[0],py-n[1]);c.stroke();c.restore();
+    P.dot(a,y,C('--ink'),6);
+    out('t-a-o',fmt(a,2));out('t-pt','('+fmt(a,2)+', '+fmt(y,3)+'),  m = '+fmt(m,3));
+    out('t-eq1',eq(m,y-m*a));out('t-eq2',Math.abs(m)<1e-3?'x = '+fmt(a,3):eq(-1/m,y+a/m));}
+  reg(draw);sa.addEventListener('input',draw);onDrag(cv,px=>{sa.value=P.ix(px);draw();});
+})();
+
+/* ---------- 7: shape ---------- */
+(()=>{const cv0=$('#cv-s0');const P0=new Plot(cv0,{aspect:.4,minH:190,maxH:320}),P1=new Plot($('#cv-s1'),{aspect:.24,minH:120,maxH:190}),P2=new Plot($('#cv-s2'),{aspect:.24,minH:120,maxH:190});
+  const ids=['s-a','s-b','s-c','s-d','s-x'],el={};ids.forEach(i=>el[i]=$('#'+i));
+  function autoY(f){let lo=0,hi=0;for(let i=0;i<=200;i++){const y=f(-4+8*i/200);lo=Math.min(lo,y);hi=Math.max(hi,y);}lo=Math.max(lo,-40);hi=Math.min(hi,40);let span=Math.max(hi-lo,2);const pad=span*.12;return [lo-pad,hi+pad];}
+  function roots(A,B,Cc){if(Math.abs(A)<1e-9){if(Math.abs(B)<1e-9)return[];return[-Cc/B];}const D=B*B-4*A*Cc;if(D<-1e-9)return[];if(Math.abs(D)<=1e-9)return[-B/(2*A)];const s=Math.sqrt(D);return[(-B-s)/(2*A),(-B+s)/(2*A)].sort((p,q)=>p-q);}
+  function draw(){const a=+el['s-a'].value,b=+el['s-b'].value,c=+el['s-c'].value,d=+el['s-d'].value,xc=+el['s-x'].value;
+    const f=x=>((a*x+b)*x+c)*x+d,f1=x=>(3*a*x+2*b)*x+c,f2=x=>6*a*x+2*b;const X=[-4,4];
+    const st=roots(3*a,2*b,c).filter(r=>r>=-4&&r<=4);const infl=Math.abs(a)>1e-9?[-b/(3*a)].filter(r=>r>=-4&&r<=4):[];
+    P0.setRange(X,autoY(f));P0.begin();P0.bands(x=>f1(x)>0,C('--c1a'));P0.line(xc,P0.y0,xc,P0.y1,C('--muted'),1.2,[3,3]);P0.fn(f,C('--c1'),3.5);
+    const items=[];const flat=Math.abs(a)<1e-9&&Math.abs(b)<1e-9;
+    if(!flat)st.forEach(r=>{const v=f2(r);const kind=v>1e-9?'Local minimum':v<-1e-9?'Local maximum':'Stationary point of inflection';P0.dot(r,f(r),C('--ink'),6);P0.text(kind==='Local minimum'?'min':kind==='Local maximum'?'max':'',r,f(r),C('--ink'),{dy:kind==='Local minimum'?16:-16,align:'center',bold:true});items.push(`${kind} at (${fmt(r,2)}, ${fmt(f(r),2)}), since f′ = 0 and f″ = ${fmt(v,2)}`);});
+    infl.forEach(r=>{P0.ring(r,f(r),C('--c3'),6);items.push(`Point of inflection at (${fmt(r,2)}, ${fmt(f(r),2)}), where f″ changes sign`);});
+    if(flat)items.push(c===0?'f is constant: every point is stationary.':'f is a straight line: no turning points, no inflection.');
+    else if(!st.length)items.push('No stationary points: f′ never reaches 0, so f is always '+(f1(0)>0?'increasing':'decreasing')+'.');
+    P0.dot(xc,f(xc),C('--c1'),5);P0.text('f',-4,P0.y1,C('--c1'),{dx:8,dy:14,bold:true,size:15});
+    P1.setRange(X,autoY(f1));P1.begin();P1.line(xc,P1.y0,xc,P1.y1,C('--muted'),1.2,[3,3]);P1.fn(f1,C('--c2'),3);if(!flat)st.forEach(r=>P1.dot(r,0,C('--ink'),5));P1.dot(xc,f1(xc),C('--c2'),5);P1.text('f′',-4,P1.y1,C('--c2'),{dx:8,dy:13,bold:true,size:15});
+    P2.setRange(X,autoY(f2));P2.begin();P2.bands(x=>f2(x)>0,C('--c3a'));P2.line(xc,P2.y0,xc,P2.y1,C('--muted'),1.2,[3,3]);P2.fn(f2,C('--c3'),3);infl.forEach(r=>P2.ring(r,0,C('--c3'),5));P2.dot(xc,f2(xc),C('--c3'),5);P2.text('f″',-4,P2.y1,C('--c3'),{dx:8,dy:13,bold:true,size:15});
+    ['s-a','s-b','s-c','s-d'].forEach(i=>out(i+'-o',fmt(+el[i].value,2)));
+    const term=(k,s)=>k===0?'':(k<0?' − ':' + ')+(Math.abs(k)===1&&s?'':fmt(Math.abs(k),2))+s;
+    let e=term(a,'x³')+term(b,'x²')+term(c,'x')+term(d,'');e=e.replace(/^ \+ /,'').replace(/^ − /,'−');out('s-eq','f(x) = '+(e||'0'));
+    const v1=f1(xc),v2=f2(xc);out('s-r1',fmt(v1,2)+(Math.abs(v1)<0.02?' (stationary)':v1>0?' so f is increasing':' so f is decreasing'));
+    out('s-r2',fmt(v2,2)+(Math.abs(v2)<0.02?' (no bend)':v2>0?' so concave up':' so concave down'));
+    $('#s-list').innerHTML=items.map(t=>`<li>${t}</li>`).join('');}
+  reg(draw);ids.forEach(i=>el[i].addEventListener('input',draw));onDrag(cv0,px=>{el['s-x'].value=P0.ix(px);draw();});
+})();
+
+/* ---------- 8: optimisation ---------- */
+(()=>{const Pn=new Plot($('#cv-net'),{aspect:1,minH:200,maxH:300}),cvv=$('#cv-vol'),Pv=new Plot(cvv,{aspect:.78,minH:200,maxH:300});const sL=$('#o-L'),sx=$('#o-x');
+  function draw(){const L=+sL.value;sx.max=L/2;let x=Math.min(+sx.value,L/2);const V=t=>t*(L-2*t)*(L-2*t),dV=t=>(L-2*t)*(L-6*t);
+    Pn.clear();const c=Pn.ctx,m=26,S=Math.min(Pn.w,Pn.h)-2*m,sc=S/L,ox=(Pn.w-S)/2,oy=(Pn.h-S)/2,xs=x*sc;
+    c.fillStyle=C('--c1a');c.fillRect(ox+xs,oy+xs,S-2*xs,S-2*xs);c.fillStyle=C('--c2a');
+    [[0,0],[S-xs,0],[0,S-xs],[S-xs,S-xs]].forEach(([a,b])=>c.fillRect(ox+a,oy+b,xs,xs));
+    c.strokeStyle=C('--ink');c.lineWidth=1.5;c.beginPath();
+    c.moveTo(ox+xs,oy);c.lineTo(ox+S-xs,oy);c.lineTo(ox+S-xs,oy+xs);c.lineTo(ox+S,oy+xs);c.lineTo(ox+S,oy+S-xs);c.lineTo(ox+S-xs,oy+S-xs);c.lineTo(ox+S-xs,oy+S);c.lineTo(ox+xs,oy+S);c.lineTo(ox+xs,oy+S-xs);c.lineTo(ox,oy+S-xs);c.lineTo(ox,oy+xs);c.lineTo(ox+xs,oy+xs);c.closePath();c.stroke();
+    c.save();c.setLineDash([5,4]);c.strokeStyle=C('--muted');c.strokeRect(ox+xs,oy+xs,S-2*xs,S-2*xs);c.restore();
+    if(xs>12)label(c,'x',ox+xs/2,oy+xs/2,C('--c2'),{align:'center',bold:true});
+    label(c,'L − 2x = '+fmt(L-2*x,2),ox+S/2,oy+S/2,C('--c1'),{align:'center',bold:true});
+    const Vm=2*L*L*L/27;Pv.setRange([-L*.04,L/2*1.03],[-Vm*.1,Vm*1.22]);Pv.begin();
+    Pv.line(L/6,0,L/6,Vm,C('--rule'),1.2,[3,3]);Pv.fn(t=>V(x)+dV(x)*(t-x),C('--c2'),2,{from:Math.max(0,x-L*.08),to:Math.min(L/2,x+L*.08)});
+    Pv.fn(V,C('--c1'),3.5,{from:0,to:L/2});Pv.dot(x,V(x),C('--ink'),6);
+    Pv.text('V(x)',L/2,0,C('--c1'),{dx:-6,dy:-12,align:'right',bold:true});
+    out('o-L-o',fmt(L,0));out('o-x-o',fmt(x,2));out('o-V',fmt(V(x),1)+' cm³');out('o-dV',fmt(dV(x),1));
+    out('o-st',Math.abs(x-L/6)<0.03?'Maximum: x = L/6 = '+fmt(L/6,3)+', V = '+fmt(Vm,1):dV(x)>0?'V still rising: increase x':'V falling: decrease x');}
+  reg(draw);sL.addEventListener('input',draw);sx.addEventListener('input',draw);
+  onDrag(cvv,px=>{sx.value=Pv.ix(px);draw();});
+  $('#o-best').onclick=()=>{const L=+sL.value,s=+sx.value;animate(900,p=>{sx.value=s+(L/6-s)*p*p*(3-2*p);draw();},()=>{sx.value=L/6;draw();});};
+})();
+
+/* ---------- 9: kinematics ---------- */
+(()=>{const Pt=new Plot($('#cv-track'),{aspect:.1,minH:84,maxH:96,labels:false}),cvk=$('#cv-kin'),Pg=new Plot(cvk,{x:[-0.15,5.15],y:[-8,26],aspect:.5,maxH:360});
+  const st=$('#k-t'),cs=$('#k-s'),cvc=$('#k-v'),ca=$('#k-a');const s=t=>t*t*t-6*t*t+9*t,v=t=>3*t*t-12*t+9,a=t=>6*t-12;
+  function dist(T){let d=0;const N=600;for(let i=0;i<N;i++){d+=Math.abs(s(T*(i+1)/N)-s(T*i/N));}return d;}
+  function draw(){const t=+st.value;
+    Pt.setRange([-2,22.5],[-1,1]);Pt.clear();const c=Pt.ctx,h=Pt.h,y=h*.48;
+    c.strokeStyle=C('--axis');c.lineWidth=1.4;c.beginPath();c.moveTo(Pt.X(-2),y);c.lineTo(Pt.X(22.5),y);c.stroke();
+    for(let k=0;k<=20;k+=5){const px=Pt.X(k);c.beginPath();c.moveTo(px,y-5);c.lineTo(px,y+5);c.stroke();label(c,k+' m',px,y+18,C('--muted'),{align:'center',size:11});}
+    const px=Pt.X(s(t)),vv=v(t),len=clamp(vv*3,-90,90);
+    if(Math.abs(len)>3){c.save();c.strokeStyle=C('--c2');c.fillStyle=C('--c2');c.lineWidth=3;c.beginPath();c.moveTo(px,y-16);c.lineTo(px+len,y-16);c.stroke();const dir=Math.sign(len);c.beginPath();c.moveTo(px+len+dir*7,y-16);c.lineTo(px+len,y-21);c.lineTo(px+len,y-11);c.closePath();c.fill();c.restore();}
+    c.save();c.fillStyle=C('--c1');c.strokeStyle=C('--surface');c.lineWidth=2;c.beginPath();c.arc(px,y,8,0,7);c.fill();c.stroke();c.restore();
+    Pg.begin();Pg.line(t,Pg.y0,t,Pg.y1,C('--muted'),1.2,[3,3]);
+    if(ca.checked){Pg.fn(a,C('--c3'),2.5,{from:0,to:5,dash:[2,4]});Pg.dot(t,a(t),C('--c3'),5);}
+    if(cvc.checked){Pg.fn(v,C('--c2'),2.5,{from:0,to:5,dash:[9,5]});Pg.dot(t,v(t),C('--c2'),5);}
+    if(cs.checked){Pg.fn(s,C('--c1'),3.2,{from:0,to:5});Pg.dot(t,s(t),C('--c1'),6);}
+    Pg.text('t (s)',5.1,0,C('--muted'),{dy:-12,align:'right'});
+    const av=a(t);out('k-t-o',fmt(t,2));out('k-sv',fmt(s(t),2)+' m');out('k-vv',fmt(vv,2)+' m/s');out('k-av',fmt(av,2)+' m/s²');
+    let m=Math.abs(vv)<0.05?'Momentarily at rest':(vv>0?'Moving right, ':'Moving left, ')+(vv*av>0?'speeding up':vv*av<0?'slowing down':'steady');out('k-st',m);
+    out('k-disp',fmt(s(t)-s(0),2)+' m');out('k-dist',fmt(dist(t),2)+' m');}
+  reg(draw);[st,cs,cvc,ca].forEach(e=>e.addEventListener('input',draw));
+  onDrag(cvk,px=>{st.value=Pg.ix(px);draw();});
+  let playing=false;$('#k-play').onclick=function(){if(playing){playing=false;this.textContent='Play';return;}if(+st.value>=5)st.value=0;
+    if(reduce){st.value=5;draw();return;}playing=true;this.textContent='Pause';const btn=this;let last=performance.now();
+    const f=now=>{if(!playing)return;const dt=(now-last)/1000;last=now;st.value=Math.min(5,+st.value+dt*0.7);draw();if(+st.value<5)requestAnimationFrame(f);else{playing=false;btn.textContent='Play';}};requestAnimationFrame(f);};
+})();
+
+/* ---------- 10: antiderivative family ---------- */
+(()=>{const cv=$('#cv-anti');const P=new Plot(cv,{x:[-3,3],y:[-6,6],aspect:.62,maxH:430});const sel=$('#a-fn'),sC=$('#a-C');
+  const FS={x2:{d:x=>2*x,F:x=>x*x,lab:'x²'},cos:{d:Math.cos,F:Math.sin,lab:'sin x'},cub:{d:x=>3*x*x-3,F:x=>x*x*x-3*x,lab:'x³ − 3x'}};
+  let Cc=0,pt=null;
+  function draw(){const g=FS[sel.value];P.begin();const c=P.ctx,kx=P.w/(P.x1-P.x0),ky=P.h/(P.y1-P.y0);
+    c.save();c.strokeStyle=C('--muted');c.globalAlpha=.55;c.lineWidth=1.3;
+    for(let gx=-2.75;gx<=2.76;gx+=.5)for(let gy=-5.5;gy<=5.6;gy+=1){const m=g.d(gx);let vx=kx,vy=-m*ky;const l=Math.hypot(vx,vy);vx=vx/l*8;vy=vy/l*8;const px=P.X(gx),py=P.Y(gy);c.beginPath();c.moveTo(px-vx,py-vy);c.lineTo(px+vx,py+vy);c.stroke();}
+    c.restore();
+    for(let k=-8;k<=8;k++)P.fn(x=>g.F(x)+k,C('--c1'),1.2,{alpha:.28});
+    P.fn(x=>g.F(x)+Cc,C('--c1'),3.5);if(pt)P.dot(pt[0],pt[1],C('--c2'),6.5);
+    out('a-C-o',fmt(Cc,2));out('a-eq','f(x) = '+g.lab+(Cc===0?'':(Cc<0?' − ':' + ')+fmt(Math.abs(Cc),2)));
+    out('a-pt',pt?'('+fmt(pt[0],2)+', '+fmt(pt[1],2)+'), so C = '+fmt(Cc,2):'Click the graph to choose a point');}
+  reg(draw);sel.addEventListener('change',()=>{pt=null;Cc=+sC.value;draw();});
+  sC.addEventListener('input',()=>{Cc=+sC.value;pt=null;draw();});
+  onDrag(cv,(px,py)=>{const g=FS[sel.value],x=P.ix(px),y=P.iy(py);Cc=clamp(y-g.F(x),-12,12);pt=[x,g.F(x)+Cc];sC.value=Cc;draw();});
+})();
+
+/* ---------- 11: Riemann ---------- */
+(()=>{const P=new Plot($('#cv-rie'),{aspect:.56,maxH:400});const sel=$('#r-fn'),ra=$('#r-a'),rb=$('#r-b'),rn=$('#r-n');
+  const RF={sq:{f:x=>x*x,F:x=>x*x*x/3,lo:0,hi:3,x:[-0.3,3.3],y:[-1,10],a:0,b:3},
+    sin:{f:Math.sin,F:x=>-Math.cos(x),lo:0,hi:6.28,x:[-0.3,6.6],y:[-1.5,1.5],a:0,b:3.14},
+    inv:{f:x=>1/x,F:Math.log,lo:0.25,hi:4,x:[-0.25,4.3],y:[-0.6,4.6],a:1,b:3}};
+  function setFn(){const g=RF[sel.value];[ra,rb].forEach(e=>{e.min=g.lo;e.max=g.hi;});ra.value=g.a;rb.value=g.b;}
+  function draw(){const g=RF[sel.value];let a=+ra.value,b=+rb.value;if(b<a)[a,b]=[b,a];if(b-a<0.01)b=a+0.01;const n=+rn.value;
+    const meth=document.querySelector('input[name=r-m]:checked').value;const w=(b-a)/n;let sum=0;
+    P.setRange(g.x,g.y);P.begin();const c=P.ctx;const y0=P.Y(0);
+    for(let i=0;i<n;i++){const xl=a+i*w,xr=xl+w;c.save();c.lineWidth=1;c.strokeStyle=C('--c1');
+      if(meth==='trap'){const fl=g.f(xl),fr=g.f(xr);sum+=w*(fl+fr)/2;c.fillStyle=(fl+fr)>=0?C('--c1a'):C('--c2a');c.beginPath();c.moveTo(P.X(xl),y0);c.lineTo(P.X(xl),P.Y(fl));c.lineTo(P.X(xr),P.Y(fr));c.lineTo(P.X(xr),y0);c.closePath();c.fill();if(n<=60)c.stroke();}
+      else{const xs=meth==='left'?xl:meth==='right'?xr:(xl+xr)/2;const hh=g.f(xs);sum+=w*hh;c.fillStyle=hh>=0?C('--c1a'):C('--c2a');const top=P.Y(hh);c.fillRect(P.X(xl),Math.min(top,y0),P.X(xr)-P.X(xl),Math.abs(top-y0));if(n<=60)c.strokeRect(P.X(xl),Math.min(top,y0),P.X(xr)-P.X(xl),Math.abs(top-y0));}
+      c.restore();}
+    P.fn(g.f,C('--c1'),3.2);P.line(a,P.y0,a,P.y1,C('--muted'),1.2,[4,4]);P.line(b,P.y0,b,P.y1,C('--muted'),1.2,[4,4]);
+    P.text('a',a,P.y0,C('--muted'),{dy:-10,dx:4});P.text('b',b,P.y0,C('--muted'),{dy:-10,dx:4});
+    const ex=g.F(b)-g.F(a);out('r-a-o',fmt(a,2));out('r-b-o',fmt(b,2));out('r-n-o',n);out('r-sum',fmt(sum,5));out('r-ex',fmt(ex,5));out('r-err',fmt(sum-ex,5));}
+  setFn();reg(draw);sel.addEventListener('change',()=>{setFn();draw();});
+  [ra,rb,rn].forEach(e=>e.addEventListener('input',draw));document.querySelectorAll('input[name=r-m]').forEach(e=>e.addEventListener('change',draw));
+})();
+
+/* ---------- 12: FTC ---------- */
+(()=>{const cv=$('#cv-f1');const P1=new Plot(cv,{x:[-0.2,5.2],y:[-2,8.5],aspect:.42,minH:180,maxH:320}),P2=new Plot($('#cv-f2'),{x:[-0.2,5.2],y:[-1,7.4],aspect:.34,minH:160,maxH:280});const sx=$('#f-x');
+  const f=t=>t*t-4*t+3,A=x=>x*x*x/3-2*x*x+3*x;
+  function total(x){let s=0;const N=500;for(let i=0;i<N;i++){const t=x*(i+.5)/N;s+=Math.abs(f(t))*x/N;}return s;}
+  function draw(){const x=+sx.value;P1.begin();
+    P1.fillBetween(t=>Math.max(f(t),0),()=>0,0,x,C('--c1a'));P1.fillBetween(t=>Math.min(f(t),0),()=>0,0,x,C('--c2a'));
+    P1.line(x,0,x,f(x),C('--ink'),2.5);P1.fn(f,C('--c1'),3.2);P1.dot(x,f(x),C('--c1'),6);P1.text('f(t)',4.9,f(4.9),C('--c1'),{dx:-8,align:'right',bold:true});
+    P2.begin();P2.fn(A,C('--c2'),1.5,{alpha:.35,from:0,to:5});P2.fn(A,C('--c2'),3.2,{from:0,to:x});
+    P2.fn(t=>A(x)+f(x)*(t-x),C('--ink'),1.8,{from:x-.55,to:x+.55,dash:[5,4]});P2.dot(x,A(x),C('--c2'),6);P2.text('A(x)',4.9,A(4.9),C('--c2'),{dx:-8,align:'right',bold:true});
+    const m=(A(x+1e-6)-A(x-1e-6))/2e-6;out('f-x-o',fmt(x,2));out('f-h',fmt(f(x),3));out('f-m',fmt(m,3));out('f-A',fmt(A(x),3));out('f-T',fmt(total(x),3));}
+  reg(draw);sx.addEventListener('input',draw);onDrag(cv,px=>{sx.value=P1.ix(px);draw();});
+})();
+
+/* ---------- 13: area between ---------- */
+(()=>{const P=new Plot($('#cv-area'),{x:[-2.4,3.2],y:[-1,8],aspect:.58,maxH:420});const sk=$('#ar-k');
+  function draw(){const k=+sk.value,r=Math.sqrt(1+4*k),x1=(1-r)/2,x2=(1+r)/2;P.begin();
+    P.fillBetween(x=>x+k,x=>x*x,x1,x2,C('--c1a'));
+    P.fn(x=>x+k,C('--c1'),3);P.fn(x=>x*x,C('--c2'),3,{dash:[10,5]});P.dot(x1,x1*x1,C('--ink'),5);P.dot(x2,x2*x2,C('--ink'),5);
+    const xm=.5;P.line(xm,xm*xm,xm,xm+k,C('--ink'),1.5,[3,3]);if(r>1)P.text('top − bottom',xm,(xm*xm+xm+k)/2,C('--ink'),{dx:8,size:12});
+    out('ar-k-o',fmt(k,2));out('ar-x','x = '+fmt(x1,3)+' and x = '+fmt(x2,3));out('ar-A',fmt(Math.pow(r,3)/6,4));}
+  reg(draw);sk.addEventListener('input',draw);
+})();
+
+/* ---------- step-by-step derivations ---------- */
+document.querySelectorAll('.derive').forEach(d=>{const steps=[...d.querySelectorAll('.step')];const nb=d.querySelector('.next'),ab=d.querySelector('.all');let i=1;
+  function upd(){steps.forEach((s,k)=>{s.hidden=k>=i;});const done=i>=steps.length;nb.disabled=done;nb.textContent=done?'All steps shown':'Show next step';ab.hidden=done;}
+  nb.onclick=()=>{i++;upd();const s=steps[i-1];if(s){s.setAttribute('tabindex','-1');s.focus({preventScroll:true});}};ab.onclick=()=>{i=steps.length;upd();};upd();});
+
+/* ---------- table of contents ---------- */
+const links=[...document.querySelectorAll('nav.toc a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on');}});},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section.ch').forEach(s=>io.observe(s));
+const td=$('#tocdetails');if(matchMedia('(max-width:900px)').matches)td.open=false;
+links.forEach(a=>a.addEventListener('click',()=>{if(matchMedia('(max-width:900px)').matches)td.open=false;}));
+})();
+</script>
+</body>
+</html>
