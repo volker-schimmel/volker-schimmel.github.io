@@ -1,0 +1,170 @@
+Image credits for the Weimar 1918-1933 page
+
+These images are not covered by the MIT licence of this repository.
+Each keeps the licence below. Some were resized or cropped.
+
+img/nv.jpg
+  Credit:  Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:Offizielle_Postkarte_Weimarer_Nationalversammlung.jpg
+
+img/constitution.jpg
+  Credit:  JonRoma / Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:Weimar_Constitution.jpg
+
+img/armistice.jpg
+  Credit:  Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:Armisticetrain.jpg
+
+img/locarno.jpg
+  Credit:  Bundesarchiv, Bild 183-R03618
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R03618,_Locarno,_Gustav_Stresemann,_Chamberlain,_Briand.jpg
+
+img/ruhr.jpg
+  Credit:  Bundesarchiv, Bild 183-R09876
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R09876,_Ruhrbesetzung.jpg
+
+img/rapallo.jpg
+  Credit:  Bundesarchiv, Bild 183-R14433
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R14433,_Vertrag_von_Rapallo.jpg
+
+img/putsch.jpg
+  Credit:  Bundesarchiv, Bild 119-1486
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_119-1486,_Hitler-Putsch,_M%C3%BCnchen,_Marienplatz.jpg
+
+img/revolution.jpg
+  Credit:  Bundesarchiv, Bild 146-1971-038-54
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1971-038-54,_Revolution_in_Berlin,_MG-Posten_vor_dem_Schloss.jpg
+
+img/scheidemann.jpg
+  Credit:  Bundesarchiv, Bild 175-01448
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_175-01448,_Berlin,_Reichskanzlei,_Philipp_Scheidemann.jpg
+
+img/hindenburg.jpg
+  Credit:  Bundesarchiv, Bild 183-C06886
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-C06886,_Paul_v._Hindenburg.jpg
+
+img/rathenau.jpg
+  Credit:  Bundesarchiv, Bild 183-L40010
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L40010,_Walter_Rathenau.jpg
+
+img/ebert.jpg
+  Credit:  Bundesarchiv, Bild 102-00015 / Georg Pahl
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00015,_Friedrich_Ebert.jpg
+
+img/league.jpg
+  Credit:  Bundesarchiv, Bild 102-03146
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-03146,_Genf,_Aufnahme_Deutschlands_in_den_V%C3%B6lkerbund.jpg
+
+img/dawes.jpg
+  Credit:  Bundesarchiv, Bild 102-12841
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-12841,_Charles_Gates_Dawes.jpg
+
+img/campaign1919.jpg
+  Credit:  Bundesarchiv, Bild 146-1970-051-27
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1970-051-27,_Wahlkampf.jpg
+
+img/rentenmark.jpg
+  Credit:  Deutsche Rentenbank / Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:100_Rentenmark_1923-11-1_xx.jpg
+
+img/versailles.jpg
+  Credit:  William Orpen / Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:William_Orpen_%E2%80%93_The_Signing_of_Peace_in_the_Hall_of_Mirrors,_Versailles_1919,_Ausschnitt.jpg
+
+img/spartacist.jpg
+  Credit:  Alfred Grohs / Wikimedia Commons
+  Licence: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+  Source:  https://commons.wikimedia.org/wiki/File:Alfred_Grohs_zur_Revolution_1918_1919_in_Berlin_Gro%C3%9Fe_Frankfurter_Stra%C3%9Fe_Ecke_Lebuser_Stra%C3%9Fe_Barrikade_Kampf_w%C3%A4hrend_der_Novemberrevolution_in_Berlin_02_Bildseite_Schaulustige.jpg
+
+img/kapp.jpg
+  Credit:  Bundesarchiv, Bild 146-1971-037-42
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1971-037-42,_Hermann_Ehrhardt,_Kapp-Putsch,_Berlin_crop.jpg
+
+img/billion.jpg
+  Credit:  Wolfmann / Wikimedia Commons
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Source:  https://commons.wikimedia.org/wiki/File:Eintausend_Mark_Reichsbanknote_15._Dezember_1922_Eine_Milliarde_Mark_German_Weimar_Republic_1000_marks_bill_overprinted_overstamped_1_billion_inflation_period_1923_Portrait_mintmaster_J_Herz_(Holocaust_exhibition_HL-senteret_Oslo_20.jpg
+
+img/nyse.jpg
+  Credit:  Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg
+
+img/schleicher.jpg
+  Credit:  Bundesarchiv, Bild 136-B0228
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_136-B0228,_Kurt_von_Schleicher.jpg
+
+img/bruening.jpg
+  Credit:  Bundesarchiv, Bild 183-1989-0630-504
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1989-0630-504,_Heinrich_Br%C3%BCning.jpg
+
+img/torch.jpg
+  Credit:  Bundesarchiv, Bild 102-02985A
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-02985A,_Berlin,_Fackelzug_zur_Machtergreifung_Hitlers.jpg
+
+img/reichsbanner.jpg
+  Credit:  Bundesarchiv, Bild 102-08216
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-08216,_Berlin,_Reichsbanner_vor_dem_Brandenburger_Tor.jpg
+
+img/preussenschlag.jpg
+  Credit:  Bundesarchiv, Bild 102-13680 / Georg Pahl
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-13680,_Berlin,_Verordnung_%C3%BCber_Ausnahmezustand.jpg
+
+img/cabinet.jpg
+  Credit:  Bundesarchiv, Bild 183-H28422
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H28422,_Reichskabinett_Adolf_Hitler.jpg
+
+img/bank.jpg
+  Credit:  Bundesarchiv, Bild 102-12023 / Georg Pahl
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-12023,_Berlin,_Bankenkrach,_Andrang_bei_der_Sparkasse.jpg
+
+img/sa.jpg
+  Credit:  Bundesarchiv, Bild 146-1985-054-02
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1985-054-02,_Berlin,_arbeitslose_SA-M%C3%A4nner.jpg
+
+img/papen.jpg
+  Credit:  Bundesarchiv, Bild 183-1988-0113-500
+  Licence: CC BY-SA 3.0 DE (https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+  Source:  https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1988-0113-500,_Franz_v._Papen_(cropped).jpg
+
+img/poster1930.jpg
+  Credit:  Karl Geiß / Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:Das_sind_die_Feinde_der_Demokratie!_Hinweg_damit!_Deshal_w%C3%A4hlt_Liste_1_Sozialdemokraten!_SPD_Wahlplakat_Reichstagswahl_1930-09-14_Plakat_SPD_RT-Wahl_1930_BA_Plak_002-037-029_01.jpg
+
+img/young.jpg
+  Credit:  Herbert Rothgaengel / Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:Herbert_Rothgaengel_Bis_in_die_dritte_Generation_muesst_ihr_fronen!_Plakat_1929.jpg
+
+img/lausanne.jpg
+  Credit:  Agence Rol / Gallica / Wikimedia Commons
+  Licence: Public domain
+  Source:  https://commons.wikimedia.org/wiki/File:Vue_g%C3%A9n%C3%A9rale_prise_c%C3%B4t%C3%A9_Fran%C3%A7ais_(conf%C3%A9rence_de_Lausanne,_16_juin_1932,_ch%C3%A2teau_d%27Ouchy)_-_btv1b532564321.jpg
+

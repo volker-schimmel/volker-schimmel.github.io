@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weimar 1918–1933</title>
+<meta name="description" content="A scrolling timeline of the Weimar Republic, from the 1918 armistice to 30 January 1933.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23124a52'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23e2b64a'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.schimmel.live/weimar/">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head>
+<body>
+<style>
+@font-face{font-family:"Jost";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/jost-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url("fonts/newsreader-latin-opsz-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+/* Layout: three timelines (domestic · international · economy) run down the page in year bands,
+   pinned to a sticky lane header and a sticky year marker; the republic's black-red-gold codes the lanes. */
+:root{
+  --paper:#f3f1ec; --paper-2:#e8e5dd; --ink:#16151a; --ink-2:#4a4740; --rule:#cbc6ba;
+  --pol:#b4232a;  --int:#1f4f8a;  --eco:#a8770a;
+  --pol-soft:#b4232a1a; --int-soft:#1f4f8a1a; --eco-soft:#a8770a1f;
+  --nazi:#7a4b25; --kpd:#6e1414; --spd:#d9393f; --ddp:#e2b93b; --zen:#2c2b2f; --dvp:#e98a3c; --dnvp:#3f6f8f; --oth:#b9b3a6;
+  --display:"Jost","Futura","Century Gothic","Avenir Next",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#131316; --paper-2:#1d1d22; --ink:#ebe7df; --ink-2:#a9a49a; --rule:#34333a;
+  --pol:#ef5a5f; --int:#6f9ee0; --eco:#e2b23d;
+  --pol-soft:#ef5a5f22; --int-soft:#6f9ee022; --eco-soft:#e2b23d22;
+  --nazi:#b07a4a; --kpd:#a83232; --spd:#ef5a5f; --ddp:#e9c55a; --zen:#cfcac0; --dvp:#f0a061; --dnvp:#6aa0c4; --oth:#6c6860;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#131316; --paper-2:#1d1d22; --ink:#ebe7df; --ink-2:#a9a49a; --rule:#34333a;
+  --pol:#ef5a5f; --int:#6f9ee0; --eco:#e2b23d;
+  --pol-soft:#ef5a5f22; --int-soft:#6f9ee022; --eco-soft:#e2b23d22;
+  --nazi:#b07a4a; --kpd:#a83232; --spd:#ef5a5f; --ddp:#e9c55a; --zen:#cfcac0; --dvp:#f0a061; --dnvp:#6aa0c4; --oth:#6c6860;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--int);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(16px,3vw,40px)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:end;padding-block:clamp(32px,6vw,80px) 36px}
+.flag{display:flex;height:10px;width:132px;margin-bottom:28px}
+.flag i{flex:1}.flag i:nth-child(1){background:var(--ink)}.flag i:nth-child(2){background:var(--pol)}.flag i:nth-child(3){background:var(--eco)}
+.hero h1{font-weight:800;font-size:clamp(64px,13vw,184px);line-height:.82;letter-spacing:-.035em;text-transform:uppercase}
+.hero h1 span{display:block;font-weight:400;font-size:.3em;letter-spacing:.02em;margin-top:.35em;color:var(--ink-2)}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);max-width:58ch;margin:28px 0 0}
+.hero .span{font-family:var(--mono);font-size:13px;margin-top:22px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 18px}
+.hero .span b{color:var(--ink);font-weight:500}
+.hero figure{margin:0}
+.hero figure img{width:100%;aspect-ratio:545/640;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05);display:block}
+figcaption{font-family:var(--mono);font-size:11px;line-height:1.45;color:var(--ink-2);margin-top:8px}
+figcaption a{text-decoration-color:var(--rule)}
+figcaption .c{display:block;opacity:.8}
+
+/* ---------- chancellor ribbon ---------- */
+.ribbon{border-top:1px solid var(--ink);padding-block:22px 34px}
+.ribbon-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.ribbon-head h2{font-size:20px;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+.rb-scroll{overflow-x:auto;padding-bottom:6px}
+.rb{position:relative;min-width:880px;height:92px}
+.rb .seg{position:absolute;top:22px;height:30px;border-right:2px solid var(--paper);background:var(--ink);color:var(--paper);font-family:var(--display);font-weight:500;font-size:12px;display:flex;align-items:center;padding-left:5px;overflow:hidden;white-space:nowrap}
+.rb .seg.pres{background:var(--ink-2)}
+.rb .seg.alt{background:color-mix(in srgb,var(--ink) 72%,var(--paper))}
+.rb .seg.last{background:var(--pol)}
+.rb .yr{position:absolute;top:0;font-family:var(--mono);font-size:11px;color:var(--ink-2);transform:translateX(-50%)}
+.rb .tick{position:absolute;top:16px;height:42px;border-left:1px solid var(--rule)}
+.rb .lab{position:absolute;top:60px;font-family:var(--mono);font-size:10.5px;color:var(--ink-2);white-space:nowrap}
+
+/* ---------- lane controls / header ---------- */
+.lanebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.lanebar .grid{display:grid;grid-template-columns:84px repeat(3,minmax(0,1fr));gap:0 22px;align-items:end;padding-block:12px 10px}
+.lane-btn{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 0;border-bottom:4px solid var(--c);min-width:0}
+.lane-btn small{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--ink-2);margin-left:auto}
+.lane-btn[aria-pressed="false"]{opacity:.38;border-bottom-style:dotted}
+.lane-btn:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+@media (max-width:1180px){.lane-btn small{display:none}}
+.lanebar .hint{font-family:var(--mono);font-size:11px;color:var(--ink-2);align-self:center;line-height:1.2}
+[data-lane="pol"]{--c:var(--pol);--soft:var(--pol-soft)}
+[data-lane="int"]{--c:var(--int);--soft:var(--int-soft)}
+[data-lane="eco"]{--c:var(--eco);--soft:var(--eco-soft)}
+
+/* ---------- year bands ---------- */
+.year{display:grid;grid-template-columns:84px repeat(3,minmax(0,1fr));gap:0 22px;border-bottom:1px solid var(--rule);padding-block:26px 34px;position:relative}
+.year{scroll-margin-top:var(--lb,64px)}
+.year-label{position:sticky;top:calc(var(--lb,64px) + 14px);align-self:start;font-family:var(--display);font-weight:800;font-size:34px;line-height:.9;letter-spacing:-.02em}
+.year-label span{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.04em;color:var(--ink-2);margin-top:8px;line-height:1.35}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0;position:relative;padding-left:14px}
+.col::before{content:"";position:absolute;left:0;top:4px;bottom:0;border-left:2px solid var(--c);opacity:.35}
+.col:empty::after{content:"—";color:var(--rule);font-family:var(--mono)}
+body.hide-pol .col[data-lane="pol"], body.hide-int .col[data-lane="int"], body.hide-eco .col[data-lane="eco"]{visibility:hidden}
+
+.ev{position:relative;min-width:0}
+.ev::before{content:"";position:absolute;left:-19px;top:7px;width:8px;height:8px;background:var(--c);border-radius:50%}
+.ev .date{font-family:var(--mono);font-size:12px;color:var(--c);font-weight:500;letter-spacing:.02em}
+.ev h3{font-size:18px;font-weight:700;line-height:1.15;margin:2px 0 4px}
+.ev p{margin:0;font-size:15.5px;line-height:1.48;color:var(--ink)}
+.ev p + p{margin-top:6px}
+.ev .tag{display:none}
+.ev figure{margin:10px 0 0}
+.ev figure img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center 25%;filter:grayscale(.15)}
+.ev.portrait figure img{max-width:200px;max-height:260px;object-position:top}
+.ev.big{background:var(--soft);padding:14px 14px 16px;margin-left:-6px}
+.ev.big::before{left:-13px;top:21px;width:10px;height:10px}
+.ev.big h3{font-size:23px}
+.stat{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--c);display:block;margin:8px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat small{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--ink-2);display:block;letter-spacing:0;margin-top:4px}
+
+/* ---------- charts ---------- */
+.chart{margin-top:10px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);font-size:10px;fill:var(--ink-2)}
+.chart .lbl{fill:var(--ink);font-weight:500}
+.chart .grid line{stroke:var(--rule);stroke-width:1}
+.chart .note{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);margin-top:4px}
+
+/* ---------- interlude: Reichstag ---------- */
+.interlude{padding-block:44px 48px;border-bottom:2px solid var(--ink)}
+.interlude .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:22px}
+.interlude h2{font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1;text-transform:uppercase}
+.interlude p{margin:0;max-width:60ch}
+.seats{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;gap:7px 12px;align-items:center}
+.seats .el{font-family:var(--mono);font-size:12px;color:var(--ink-2);text-align:right;line-height:1.15}
+.seats .bar{display:flex;height:26px;position:relative}
+.seats .bar i{display:block;height:100%;border-right:1px solid var(--paper)}
+.seats .bar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1.5px dashed var(--ink)}
+.seats .ns{font-family:var(--display);font-weight:700;font-size:15px;color:var(--nazi);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;display:inline-block}
+.axis-note{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-top:8px}
+
+/* ---------- finale ---------- */
+.finale{padding-block:56px 40px}
+.finale .date{font-family:var(--mono);font-size:13px;color:var(--pol);letter-spacing:.06em}
+.finale h2{font-size:clamp(40px,7vw,96px);font-weight:800;line-height:.9;letter-spacing:-.03em;text-transform:uppercase;margin:8px 0 22px}
+.finale .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.finale figure{margin:0}
+.finale figure img{width:100%;display:block}
+.finale p{margin:0 0 12px;max-width:60ch}
+.finale .after{font-style:italic;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:18px}
+footer{border-top:1px solid var(--rule);padding-block:22px 48px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+footer p{margin:0 0 6px;max-width:110ch}
+
+/* ---------- narrow: one interleaved stream ---------- */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .hero figure img{aspect-ratio:4/3;object-position:center 30%}
+  .lanebar .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+  .lanebar .hint{display:none}
+  .lane-btn{font-size:12px;letter-spacing:.03em}
+  .lane-btn small{display:none}
+  .year{grid-template-columns:1fr;padding-block:18px 26px}
+  .year-label{position:sticky;top:var(--lb,56px);z-index:5;background:var(--paper);padding-block:6px;font-size:30px;margin-bottom:8px}
+  .year-label span{display:inline;margin:0 0 0 10px}
+  .stream{display:flex;flex-direction:column;gap:20px;padding-left:16px;position:relative}
+  .stream::before{content:"";position:absolute;left:0;top:4px;bottom:0;border-left:2px solid var(--rule)}
+  .ev::before{left:-21px}
+  .ev.big::before{left:-15px}
+  .ev .tag{display:inline;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--c);margin-left:8px}
+  body.hide-pol .ev[data-lane="pol"], body.hide-int .ev[data-lane="int"], body.hide-eco .ev[data-lane="eco"]{display:none}
+  .interlude .head,.finale .grid{grid-template-columns:1fr}
+  .seats{grid-template-columns:62px minmax(0,1fr) 46px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ev figure img{transition:filter .4s}
+  .ev figure img:hover{filter:none}
+}
+</style>
+
+<header class="wrap hero">
+  <div>
+    <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="eyebrow">The first German democracy</div>
+    <h1>Weimar<span>11 Nov 1918 – 30 Jan 1933</span></h1>
+    <p class="lede">From the armistice in a railway carriage at Compiègne to Hitler's appointment as Reich Chancellor. Three timelines run side by side: what happened at home, what happened between Germany and the world, and what happened to money, work and prices. Read across a row to see how they pushed on each other.</p>
+    <div class="span"><span><b>14</b> years, <b>2</b> months, <b>19</b> days</span><span><b>12</b> chancellors</span><span><b>8</b> national elections</span><span><b>2</b> Reich presidents</span></div>
+  </div>
+  <figure>
+    <img src="img/armistice.jpg" alt="Allied officers stand in front of Marshal Foch's railway carriage in the forest of Compiègne after the armistice was signed">
+    <figcaption>Forest of Compiègne, 11 November 1918: Foch's railway carriage after the signing. <span class="c" data-cred="armistice"></span></figcaption>
+  </figure>
+</header>
+
+<section class="wrap ribbon" aria-labelledby="rb-h">
+  <div class="ribbon-head"><h2 id="rb-h">Who governed</h2><span class="eyebrow">Heads of government, to scale</span></div>
+  <div class="rb-scroll"><div class="rb" id="ribbon"></div></div>
+</section>
+
+<nav class="lanebar" aria-label="Timelines">
+  <div class="wrap grid">
+    <span class="hint">Tap to show or hide</span>
+    <button class="lane-btn" data-lane="pol" aria-pressed="true">Domestic politics <small>Reich · parties · streets</small></button>
+    <button class="lane-btn" data-lane="int" aria-pressed="true">International <small>Treaties · borders · League</small></button>
+    <button class="lane-btn" data-lane="eco" aria-pressed="true">Economy <small>Money · work · prices</small></button>
+  </div>
+</nav>
+
+<main id="timeline" class="wrap"></main>
+
+<section class="wrap interlude" id="reichstag" aria-labelledby="rt-h">
+  <div class="head">
+    <div><div class="eyebrow">Interlude · Reichstag seats, 1919–1932</div><h2 id="rt-h">How the middle drained away</h2></div>
+    <p>Each bar is one parliament, scaled to 100% of its seats. The dashed line marks a majority. The parties that wrote the constitution in 1919 (SPD, Centre, DDP) held three quarters of the seats. They never won a majority again after June 1920. By July 1932 the NSDAP and KPD together, both committed to destroying the republic, held more than half.</p>
+  </div>
+  <div class="seats" id="seats"></div>
+  <div class="legend" id="legend"></div>
+  <div class="axis-note">Seats, not votes. Figures in the right column: NSDAP share of seats. 1919 = National Assembly. KPD includes USPD (1919–20); Centre includes BVP; in 1924 the far-right seats are the National Socialist Freedom Movement, the Nazis' stand-in while the party was banned.</div>
+</section>
+
+<section class="wrap finale" aria-labelledby="fin-h">
+  <div class="date">MONDAY, 30 JANUARY 1933</div>
+  <h2 id="fin-h">Hitler is appointed Reich Chancellor</h2>
+  <div class="grid">
+    <figure>
+      <img src="img/torch.jpg" alt="SA and SS columns march with torches through the Brandenburg Gate on the evening of 30 January 1933">
+      <figcaption>Evening of 30 January 1933: SA, SS and Stahlhelm march with torches through the Brandenburg Gate. <span class="c" data-cred="torch"></span></figcaption>
+    </figure>
+    <div>
+      <p>Hindenburg swears in a "cabinet of national concentration". Papen, now Vice-Chancellor, believes he has "hired" Hitler: only three of the eleven ministers are National Socialists (Hitler, Frick at the Interior, Göring without portfolio). The conservatives expect to steer him.</p>
+      <p>The republic was not overthrown by a coup or a majority vote. It was handed over by a small circle around the president, after three years in which the Reichstag had been sidelined by emergency decree under Article 48.</p>
+      <figure style="margin-top:16px">
+        <img src="img/cabinet.jpg" alt="Hitler's first cabinet seated and standing in the Reich Chancellery on 30 January 1933">
+        <figcaption>The new cabinet, 30 January 1933. <span class="c" data-cred="cabinet"></span></figcaption>
+      </figure>
+      <p class="after">Within two months the Reichstag fire decree (28 Feb) suspended basic rights and the Enabling Act (23 Mar) let the government make laws without parliament. The constitution of 1919 was never formally repealed; it simply stopped mattering.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>Photographs via Wikimedia Commons; each caption names its source and licence and links to the file page. Bundesarchiv images are licensed CC BY-SA 3.0 DE. The archive's original captions may be erroneous or politically biased. Some images were resized for this page; <a href="IMAGE-CREDITS.txt">see all image credits and licences</a>.</p>
+  <p>Exchange rates are approximate monthly averages on the Berlin exchange. Unemployment figures are registered unemployed, annual averages (Statistisches Reichsamt). Election figures are seats in the Reichstag.</p>
+</footer>
+
+<script>
+const CRED={"nv": ["Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:Offizielle_Postkarte_Weimarer_Nationalversammlung.jpg", 760, 519], "constitution": ["JonRoma / Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:Weimar_Constitution.jpg", 364, 531], "armistice": ["Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:Armisticetrain.jpg", 545, 719], "locarno": ["Bundesarchiv, Bild 183-R03618 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R03618,_Locarno,_Gustav_Stresemann,_Chamberlain,_Briand.jpg", 760, 545], "ruhr": ["Bundesarchiv, Bild 183-R09876 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R09876,_Ruhrbesetzung.jpg", 760, 523], "rapallo": ["Bundesarchiv, Bild 183-R14433 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R14433,_Vertrag_von_Rapallo.jpg", 760, 516], "putsch": ["Bundesarchiv, Bild 119-1486 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_119-1486,_Hitler-Putsch,_M%C3%BCnchen,_Marienplatz.jpg", 760, 449], "revolution": ["Bundesarchiv, Bild 146-1971-038-54 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1971-038-54,_Revolution_in_Berlin,_MG-Posten_vor_dem_Schloss.jpg", 760, 502], "scheidemann": ["Bundesarchiv, Bild 175-01448 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_175-01448,_Berlin,_Reichskanzlei,_Philipp_Scheidemann.jpg", 539, 800], "hindenburg": ["Bundesarchiv, Bild 183-C06886 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-C06886,_Paul_v._Hindenburg.jpg", 593, 789], "rathenau": ["Bundesarchiv, Bild 183-L40010 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L40010,_Walter_Rathenau.jpg", 566, 800], "ebert": ["Bundesarchiv, Bild 102-00015 / Georg Pahl · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00015,_Friedrich_Ebert.jpg", 543, 800], "league": ["Bundesarchiv, Bild 102-03146 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-03146,_Genf,_Aufnahme_Deutschlands_in_den_V%C3%B6lkerbund.jpg", 760, 534], "dawes": ["Bundesarchiv, Bild 102-12841 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-12841,_Charles_Gates_Dawes.jpg", 539, 798], "campaign1919": ["Bundesarchiv, Bild 146-1970-051-27 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1970-051-27,_Wahlkampf.jpg", 760, 485], "rentenmark": ["Deutsche Rentenbank / Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:100_Rentenmark_1923-11-1_xx.jpg", 680, 776], "versailles": ["William Orpen / Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:William_Orpen_%E2%80%93_The_Signing_of_Peace_in_the_Hall_of_Mirrors,_Versailles_1919,_Ausschnitt.jpg", 760, 272], "spartacist": ["Alfred Grohs / Wikimedia Commons · CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Alfred_Grohs_zur_Revolution_1918_1919_in_Berlin_Gro%C3%9Fe_Frankfurter_Stra%C3%9Fe_Ecke_Lebuser_Stra%C3%9Fe_Barrikade_Kampf_w%C3%A4hrend_der_Novemberrevolution_in_Berlin_02_Bildseite_Schaulustige.jpg", 760, 1180], "kapp": ["Bundesarchiv, Bild 146-1971-037-42 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1971-037-42,_Hermann_Ehrhardt,_Kapp-Putsch,_Berlin_crop.jpg", 285, 614], "billion": ["Wolfmann / Wikimedia Commons · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Eintausend_Mark_Reichsbanknote_15._Dezember_1922_Eine_Milliarde_Mark_German_Weimar_Republic_1000_marks_bill_overprinted_overstamped_1_billion_inflation_period_1923_Portrait_mintmaster_J_Herz_(Holocaust_exhibition_HL-senteret_Oslo_20.jpg", 760, 511], "nyse": ["Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg", 718, 1024], "schleicher": ["Bundesarchiv, Bild 136-B0228 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_136-B0228,_Kurt_von_Schleicher.jpg", 499, 800], "bruening": ["Bundesarchiv, Bild 183-1989-0630-504 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1989-0630-504,_Heinrich_Br%C3%BCning.jpg", 557, 800], "torch": ["Bundesarchiv, Bild 102-02985A · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-02985A,_Berlin,_Fackelzug_zur_Machtergreifung_Hitlers.jpg", 760, 546], "reichsbanner": ["Bundesarchiv, Bild 102-08216 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-08216,_Berlin,_Reichsbanner_vor_dem_Brandenburger_Tor.jpg", 760, 529], "preussenschlag": ["Bundesarchiv, Bild 102-13680 / Georg Pahl · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-13680,_Berlin,_Verordnung_%C3%BCber_Ausnahmezustand.jpg", 760, 611], "cabinet": ["Bundesarchiv, Bild 183-H28422 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H28422,_Reichskabinett_Adolf_Hitler.jpg", 729, 548], "bank": ["Bundesarchiv, Bild 102-12023 / Georg Pahl · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-12023,_Berlin,_Bankenkrach,_Andrang_bei_der_Sparkasse.jpg", 760, 507], "sa": ["Bundesarchiv, Bild 146-1985-054-02 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1985-054-02,_Berlin,_arbeitslose_SA-M%C3%A4nner.jpg", 760, 534], "papen": ["Bundesarchiv, Bild 183-1988-0113-500 · CC BY-SA 3.0 DE", "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1988-0113-500,_Franz_v._Papen_(cropped).jpg", 760, 1045], "poster1930": ["Karl Geiß / Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:Das_sind_die_Feinde_der_Demokratie!_Hinweg_damit!_Deshal_w%C3%A4hlt_Liste_1_Sozialdemokraten!_SPD_Wahlplakat_Reichstagswahl_1930-09-14_Plakat_SPD_RT-Wahl_1930_BA_Plak_002-037-029_01.jpg", 510, 706], "young": ["Herbert Rothgaengel / Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:Herbert_Rothgaengel_Bis_in_die_dritte_Generation_muesst_ihr_fronen!_Plakat_1929.jpg", 760, 1090], "lausanne": ["Agence Rol / Gallica / Wikimedia Commons · Public domain", "https://commons.wikimedia.org/wiki/File:Vue_g%C3%A9n%C3%A9rale_prise_c%C3%B4t%C3%A9_Fran%C3%A7ais_(conf%C3%A9rence_de_Lausanne,_16_juin_1932,_ch%C3%A2teau_d%27Ouchy)_-_btv1b532564321.jpg", 760, 582]};
+const LANES={pol:"Politics",int:"International",eco:"Economy"};
+const YEARS={
+1918:"Revolution and armistice",1919:"Founding year",1920:"Putsch from the right",1921:"Reparations bill",1922:"Murder and Rapallo",
+1923:"Year of crisis",1924:"Stabilisation",1925:"Hindenburg",1926:"Into the League",1927:"The good years",1928:"Last normal election",
+1929:"Turning point",1930:"Rule by decree",1931:"Banks fail",1932:"Three chancellors",1933:"Thirty days"};
+
+// d: ISO date (precision: "1923-11" shows month only), lane, h: headline, p: text (array = paragraphs)
+const E=[
+// ---------------- 1918
+{d:"1918-11-09",l:"pol",big:1,h:"The Kaiser goes; two republics are proclaimed",p:["Chancellor Max von Baden announces Wilhelm II's abdication and hands office to SPD leader Friedrich Ebert. At about 2 pm Philipp Scheidemann proclaims the \"German Republic\" from the Reichstag; two hours later Karl Liebknecht proclaims a \"free socialist republic\" at the Berlin Palace."],img:"scheidemann",cap:"Scheidemann at a window of the Reich Chancellery, November 1918. The archive dates it to the proclamation, which he actually made from the Reichstag.",port:1},
+{d:"1918-11-10",l:"pol",h:"Council of People's Deputies; Ebert–Groener pact",p:["Three SPD and three USPD men form a revolutionary government. That night Ebert agrees by telephone with General Groener: the army backs the new government, the government protects the officer corps against the soldiers' councils."]},
+{d:"1918-11-11",l:"int",big:1,h:"Armistice of Compiègne",p:["Matthias Erzberger signs in Marshal Foch's railway carriage at 5:12 am; the guns fall silent at 11 am. Germany must evacuate occupied territory and Alsace-Lorraine, hand over its fleet and heavy weapons, and accept Allied troops on the left bank of the Rhine. The naval blockade continues."]},
+{d:"1918-11-15",l:"eco",h:"Stinnes–Legien Agreement",p:["Employers recognise trade unions as bargaining partners and concede the eight-hour day, in exchange for the unions keeping the revolution away from private property."]},
+{d:"1918-11",l:"eco",h:"A country starving under blockade",p:["The Allied blockade stays in force until July 1919. Estimates of German civilian deaths from hunger and related illness during and after the war run to several hundred thousand."],stat:["7.4","marks to the US dollar in November 1918 (4.2 before the war)"]},
+{d:"1918-12-16",l:"pol",h:"Congress of Councils votes for parliament",p:["The national congress of workers' and soldiers' councils votes by a large majority for elections to a National Assembly, rejecting a council republic on the Soviet model."]},
+{d:"1918-12-24",l:"pol",h:"Christmas battles in Berlin",p:["Army units shell the revolutionary People's Navy Division at the palace and lose. The USPD leaves the government on 29 December in protest. The SPD now relies on the old army and the new Freikorps."],img:"revolution",cap:"Machine-gun post of revolutionary soldiers outside the Berlin Palace, November 1918."},
+{d:"1918-12-31",l:"pol",h:"Founding of the KPD",p:["The Spartacus League and other left radicals found the Communist Party of Germany at a congress that closes on 1 January."]},
+// ---------------- 1919
+{d:"1919-01-05",l:"pol",big:1,h:"Spartacist uprising",p:["Mass protest turns into armed occupation of Berlin's newspaper district. Government troops and Freikorps crush it within a week. On 15 January Rosa Luxemburg and Karl Liebknecht are captured and murdered by Freikorps officers."],img:"spartacist",cap:"Barricade on Große Frankfurter Straße, Berlin, January 1919."},
+{d:"1919-01-18",l:"int",h:"Paris Peace Conference opens",p:["The victors negotiate among themselves. Germany is not invited to the table and will be handed the finished terms."]},
+{d:"1919-01-19",l:"pol",h:"First vote for women",p:["Elections to the National Assembly, with women voting nationally for the first time; 37 women are elected. Turnout is 83%. The SPD, Catholic Centre and liberal DDP, the future \"Weimar coalition\", win 76% of the vote."],img:"campaign1919",cap:"Election campaign in Berlin, January 1919."},
+{d:"1919-02-06",l:"pol",h:"The Assembly meets in Weimar",p:["To escape the street fighting in Berlin, the National Assembly convenes in the German National Theatre in Weimar, the town of Goethe and Schiller. The town gives the republic its nickname."],img:"nv",cap:"Official postcard with the Reichspost's 1919 National Assembly stamps."},
+{d:"1919-02-11",l:"pol",h:"Ebert elected Reich President",p:["The Assembly elects Friedrich Ebert, a saddler's son, as first Reich President. Scheidemann forms the first parliamentary cabinet on 13 February."],img:"ebert",cap:"Friedrich Ebert at his desk, 1925.",port:1},
+{d:"1919-03-03",l:"pol",h:"March fighting and the Munich soviet",p:["A general strike in Berlin ends in street battles with about 1,200 dead. In Munich a Bavarian Soviet Republic is proclaimed in April and crushed by Freikorps and army on 2 May."]},
+{d:"1919-05-07",l:"int",h:"The peace terms arrive",p:["The Allies present their draft treaty at Versailles. Scheidemann calls it unacceptable: \"Which hand would not wither that put itself and us in these chains?\" He resigns on 20 June rather than sign."]},
+{d:"1919-06-28",l:"int",big:1,h:"Treaty of Versailles signed",p:["Foreign Minister Hermann Müller and Johannes Bell sign in the Hall of Mirrors, where the German Empire had been proclaimed in 1871. Germany loses about 13% of its territory and 10% of its population, all colonies, and its air force; the army is capped at 100,000 men. Article 231 assigns responsibility for the war's losses to Germany and its allies."],img:"versailles",cap:"William Orpen, The Signing of Peace in the Hall of Mirrors (detail), 1919."},
+{d:"1919-07-12",l:"eco",h:"Blockade lifted",p:["Food imports resume eight months after the armistice."]},
+{d:"1919-07-31",l:"pol",big:1,h:"The Weimar Constitution",p:["Adopted by 262 to 75 and signed by Ebert at Schwarzburg on 11 August. It creates a democratic federal republic with proportional representation, a directly elected president and wide social rights. Article 48 lets the president rule by emergency decree."],img:"constitution",cap:"\"Die Verfassung des Deutschen Reichs\", booklet edition.",port:1},
+{d:"1920-03-29",l:"eco",h:"Erzberger's tax reform",p:["Finance Minister Matthias Erzberger centralises taxation in the Reich for the first time, including a national income tax. The right never forgives him for this or for signing the armistice."]},
+// ---------------- 1920
+{d:"1920-01-10",l:"int",h:"Versailles comes into force",p:["The League of Nations is founded the same day. Germany is not admitted. The Saar is placed under League administration for 15 years; Danzig becomes a Free City."]},
+{d:"1920-03-13",l:"pol",big:1,h:"Kapp–Lüttwitz Putsch",p:["The Ehrhardt Marine Brigade, a Freikorps due to be disbanded under Versailles, occupies Berlin. The army refuses to fire on it. The government flees; a general strike called by unions and SPD brings the putsch down in four days."],img:"kapp",cap:"Hermann Ehrhardt, leader of the brigade, in Berlin, March 1920.",port:1},
+{d:"1920-03-20",l:"pol",h:"Red Ruhr Army",p:["Armed workers in the Ruhr who rose against the putsch refuse to disarm. Army and Freikorps units, some of whom had just backed Kapp, put the rising down with over 1,000 dead."]},
+{d:"1920-06-06",l:"pol",h:"The Weimar coalition loses its majority",p:["In the first Reichstag election SPD, Centre and DDP drop from 76% to 44% of the vote. They never win a majority again."]},
+{d:"1920-07-11",l:"int",h:"Plebiscites on the borders",p:["East and West Prussian districts vote overwhelmingly to stay German. In Schleswig (February–March), the north votes for Denmark and the south for Germany."]},
+{d:"1920-07-05",l:"eco",h:"Spa Conference: coal for reparations",p:["Germany agrees to deliver 2 million tonnes of coal a month to the Allies. Coal shortages at home follow."],stat:["≈ 40","marks to the dollar in mid-1920, a brief recovery"]},
+// ---------------- 1921
+{d:"1921-03-20",l:"int",h:"Upper Silesia votes",p:["About 60% vote to remain in Germany. In October the League nonetheless awards Poland the eastern, most industrial districts, including most of the coal mines."]},
+{d:"1921-05-05",l:"int",big:1,h:"London Ultimatum",p:["The Allies fix reparations at 132 billion gold marks and threaten to occupy the Ruhr. Chancellor Joseph Wirth accepts and begins the \"policy of fulfilment\": paying in order to show that payment is impossible."]},
+{d:"1921-05-05",l:"eco",h:"132 billion gold marks",p:["The schedule splits the debt into A, B and C bonds; the C bonds (82 billion) are widely understood never to be called in. The real burden is about 50 billion, still large against a weakened economy and an unbalanced budget."],stat:["132 bn","gold marks: the headline reparations bill"]},
+{d:"1921-08-26",l:"pol",h:"Erzberger assassinated",p:["Two former naval officers from the secret terror group Organisation Consul shoot him on a walk in the Black Forest. Political murders by the right are rarely punished severely by the courts."]},
+{d:"1921-11",l:"eco",h:"The mark starts to slide",p:["After the first reparations payment in cash, the mark falls steadily on foreign exchanges. Exporters do well; savers do not."],stat:["≈ 190","marks to the dollar by January 1922"]},
+// ---------------- 1922
+{d:"1922-04-16",l:"int",big:1,h:"Treaty of Rapallo",p:["During the Genoa economic conference, Foreign Minister Walther Rathenau and Soviet commissar Georgy Chicherin agree to drop all mutual claims and restore relations. The two outcasts of Europe surprise the Western powers; secret military cooperation follows."],img:"rapallo",cap:"Chancellor Wirth with the Soviet delegates Krasin, Chicherin and Joffe, Rapallo, April 1922."},
+{d:"1922-06-24",l:"pol",big:1,h:"Rathenau murdered",p:["The Jewish industrialist and foreign minister is shot in his open car on the way to his office in Berlin-Grunewald by Organisation Consul. Hundreds of thousands march in protest. Chancellor Wirth tells the Reichstag: \"The enemy stands on the right.\""],img:"rathenau",cap:"Walther Rathenau, 1921.",port:1},
+{d:"1922-07-21",l:"pol",h:"Law for the Protection of the Republic",p:["Bans anti-republican organisations and creates a special state court. Bavaria, governed from the right, resists its enforcement."]},
+{d:"1922-07",l:"eco",big:1,h:"Inflation turns into hyperinflation",p:["Rathenau's murder destroys foreign confidence. The mark loses more than 90% of its value in six months. Monthly price increases pass 50%, the textbook threshold for hyperinflation."],stat:["493 → 7,600","marks to the dollar, July → December 1922"]},
+{d:"1922-12-26",l:"int",h:"Germany declared in default",p:["The Reparation Commission, against the British vote, finds Germany has fallen short on timber deliveries. A default on coal follows on 9 January. France now has its pretext."]},
+// ---------------- 1923
+{d:"1923-01-11",l:"int",big:1,h:"France and Belgium occupy the Ruhr",p:["About 60,000 French and Belgian troops (later up to 100,000) move into Germany's industrial heartland to collect coal and coke directly. The Cuno government calls for passive resistance: no work for the occupiers, no deliveries, no taxes."],img:"ruhr",cap:"French troops in the occupied Ruhr, 1923."},
+{d:"1923-01",l:"eco",h:"Paying the Ruhr strike with the printing press",p:["The Reich pays the wages of striking Ruhr workers and the losses of their employers. With tax revenue collapsing, it simply prints the money. More than 130 printing firms and 30 paper mills work for the Reichsbank."]},
+{d:"1923-08-13",l:"pol",h:"Stresemann's Great Coalition",p:["Gustav Stresemann (DVP) becomes chancellor of a coalition from the SPD to his own party. On 26 September he ends passive resistance, enraging nationalists."]},
+{d:"1923-10-21",l:"int",h:"Separatists in the Rhineland",p:["A \"Rhenish Republic\" is proclaimed in Aachen with French encouragement. The separatist movements find little popular support and collapse by early 1924."]},
+{d:"1923-10-23",l:"pol",h:"Hamburg uprising; Reich intervenes in Saxony",p:["A KPD revolt in Hamburg is put down within days. On 29 October the Reich deposes the SPD–KPD government of Saxony by force, while taking no action against the right-wing government in Bavaria. The SPD leaves the cabinet."]},
+{d:"1923-11-09",l:"pol",big:1,h:"Hitler–Ludendorff Putsch in Munich",p:["Hitler, Ludendorff and the Kampfbund try to start a \"march on Berlin\". Bavarian state police stop the column at the Feldherrnhalle. Sixteen putschists and four policemen die that day. Hitler is arrested two days later."],img:"putsch",cap:"Putschists' trucks on Munich's Marienplatz, 9 November 1923."},
+{d:"1923-11-15",l:"eco",big:1,h:"Peak of the hyperinflation",p:["A loaf of bread in Berlin costs about 200 billion marks. Workers are paid twice a day and run to the shops before prices rise again. Middle-class savings, pensions and war bonds are wiped out; debtors, including the state and big industry, are freed of debts."],img:"billion",cap:"A 1922 thousand-mark note, overstamped in 1923 as one billion (Milliarde) marks.",stat:["4.2 trillion","marks to one US dollar, 20 November 1923"],chart:"fx"},
+{d:"1923-11-15",l:"eco",h:"The Rentenmark",p:["A new transitional currency, nominally backed by a mortgage on German land and industry. One Rentenmark equals one trillion paper marks. Currency commissioner Hjalmar Schacht and Finance Minister Hans Luther hold the line by keeping it scarce. It works almost overnight."],img:"rentenmark",cap:"100 Rentenmark note dated 1 November 1923.",port:1},
+{d:"1923-11-23",l:"pol",h:"Stresemann falls",p:["He loses a confidence vote after 100 days but remains foreign minister in every cabinet until his death in 1929."]},
+// ---------------- 1924
+{d:"1924-04-01",l:"pol",h:"Hitler sentenced",p:["After a trial he turns into a propaganda platform, a sympathetic Munich court gives him the minimum five years of fortress confinement. He writes Mein Kampf in Landsberg and is released on 20 December 1924, having served under nine months."]},
+{d:"1924-05-04",l:"pol",h:"Two elections, a polarised parliament",p:["In May the nationalist DNVP and the KPD gain sharply; the Völkisch list allied with the banned Nazis wins 32 seats. A second election in December brings a partial swing back to the centre."]},
+{d:"1924-08-16",l:"int",big:1,h:"Dawes Plan agreed in London",p:["An expert committee chaired by US banker Charles G. Dawes reschedules reparations: annual payments rising from 1 to 2.5 billion gold marks, with an Agent General in Berlin and an 800-million-mark international loan. France agrees to leave the Ruhr within a year."],img:"dawes",cap:"Charles G. Dawes, later US Vice-President.",port:1},
+{d:"1924-08-30",l:"eco",h:"Reichsmark and American credit",p:["The Reichsmark becomes the legal currency, backed by gold and foreign exchange. Foreign loans, mostly American and often short-term, flow in: about 25 billion marks between 1924 and 1930, financing cities, firms and, in a circle, reparations payments."]},
+{d:"1924-02-22",l:"pol",h:"Reichsbanner founded",p:["SPD, Centre and DDP supporters form the Reichsbanner Schwarz-Rot-Gold to defend the republic in the streets. It grows into the largest veterans' and paramilitary association of the period."],img:"reichsbanner",cap:"Reichsbanner rally at the Brandenburg Gate on Constitution Day, 11 August 1929."},
+// ---------------- 1925
+{d:"1925-02-28",l:"pol",h:"Ebert dies",p:["The president dies at 54 of appendicitis. He had delayed treatment to fight a libel case over his role in a 1918 munitions strike."]},
+{d:"1925-04-26",l:"pol",big:1,h:"Hindenburg elected president",p:["In the run-off, the 77-year-old field marshal, a monarchist, defeats the Centre's Wilhelm Marx 48.3% to 45.3%. The KPD's Ernst Thälmann takes 6.4% and splits the republican vote."],img:"hindenburg",cap:"Reich President Paul von Hindenburg.",port:1},
+{d:"1925-07-31",l:"int",h:"French troops leave the Ruhr",p:["The occupation ends as promised under the Dawes agreement. The \"sanction cities\" Düsseldorf, Duisburg and Ruhrort follow on 25 August."]},
+{d:"1925-10-16",l:"int",big:1,h:"Locarno Treaties",p:["Germany, France and Belgium accept their common borders as final, guaranteed by Britain and Italy. Germany's eastern borders remain open to peaceful revision. Signed in London on 1 December. Stresemann and Briand share the 1926 Nobel Peace Prize."],img:"locarno",cap:"Stresemann, Chamberlain and Briand at Locarno, October 1925."},
+{d:"1925-08-12",l:"eco",h:"Return to protective tariffs",p:["With trade sovereignty restored, a new tariff law protects agriculture and heavy industry, at the expense of consumers."]},
+// ---------------- 1926
+{d:"1926-04-24",l:"int",h:"Treaty of Berlin",p:["A neutrality pact with the Soviet Union reassures Moscow that Locarno is not aimed at it."]},
+{d:"1926-06-20",l:"pol",h:"Referendum on the princes' property",p:["KPD and SPD call for expropriation without compensation of the former ruling houses. 14.5 million vote yes, far short of the required 20 million."]},
+{d:"1926-09-08",l:"int",big:1,h:"Germany joins the League of Nations",p:["Admitted with a permanent seat on the Council. On 10 September Stresemann addresses the Assembly in Geneva; Briand answers: \"Away with rifles, machine guns, cannons!\""],img:"league",cap:"The German delegation in Geneva, September 1926."},
+{d:"1926",l:"eco",h:"Rationalisation",p:["Big firms merge and mechanise. IG Farben (1925) and Vereinigte Stahlwerke (1926) become Europe's largest chemical and steel companies. Productivity rises, but so does structural unemployment."]},
+// ---------------- 1927
+{d:"1927-01-31",l:"int",h:"Allied arms inspectors leave",p:["The Inter-Allied Military Control Commission ends its work. The Reichswehr continues secret training in the Soviet Union."]},
+{d:"1927-05-13",l:"eco",h:"\"Black Friday\" on the Berlin exchange",p:["Reichsbank President Schacht forces banks to cut lending for share purchases; the index falls by almost a third in a day. An early warning about how dependent the boom is on borrowed money."]},
+{d:"1927-07-16",l:"eco",h:"Unemployment insurance",p:["A new national scheme covers about 17 million workers, funded by contributions. It is designed for around 800,000 unemployed. Within three years it faces several times that number."],stat:["1928: 1.4 m","registered unemployed, annual average"]},
+{d:"1927",l:"pol",h:"The \"Golden Twenties\"",p:["Berlin becomes a capital of modern culture: the Bauhaus (founded in Weimar in 1919, moved to Dessau in 1925), Brecht and Weill, Expressionist film and radio. The republic looks stable."]},
+// ---------------- 1928
+{d:"1928-05-20",l:"pol",h:"Last \"normal\" Reichstag election",p:["The SPD wins 29.8%; the NSDAP only 2.6%. Hermann Müller (SPD) forms a Grand Coalition from the SPD to the DVP on 28 June."]},
+{d:"1928-08-27",l:"int",h:"Kellogg–Briand Pact",p:["Germany is among the first signatories of the pact renouncing war as an instrument of national policy."]},
+{d:"1928-11-01",l:"eco",h:"Ruhr iron lockout",p:["Employers lock out some 220,000 steelworkers rather than accept a state arbitration award. The dispute shows big industry turning against the republic's system of labour relations."]},
+{d:"1928-10-20",l:"pol",h:"Hugenberg takes over the DNVP",p:["The press and film magnate Alfred Hugenberg moves the main conservative party into outright opposition to the republic."]},
+// ---------------- 1929
+{d:"1929-05-01",l:"pol",h:"\"Blood May\" in Berlin",p:["Police under an SPD police president enforce a ban on May Day marches; 33 people die in three days. The KPD now attacks the SPD as \"social fascists\"."]},
+{d:"1929-06-07",l:"int",big:1,h:"Young Plan",p:["Experts under US industrialist Owen D. Young cut annual reparations and set total payments at 112 billion Reichsmarks over 59 years, to 1988. The Allies agree at The Hague (August) to leave the Rhineland five years early."]},
+{d:"1929-10-03",l:"pol",h:"Stresemann dies",p:["The republic's best-known statesman dies of a stroke at 51, worn out by the fight for the Young Plan."]},
+{d:"1929-10-29",l:"eco",big:1,h:"Wall Street crash",p:["On \"Black Tuesday\" the New York market collapses. American banks call in their short-term loans to Germany. Since 1924 those loans had kept German industry, municipalities and reparations afloat."],img:"nyse",cap:"Crowds outside the New York Stock Exchange, 29 October 1929.",port:1},
+{d:"1929-12-22",l:"pol",h:"Referendum against the Young Plan",p:["Hugenberg's DNVP, the Stahlhelm and Hitler's NSDAP campaign for a \"Freedom Law\" that would criminalise signing it. Only 13.8% vote yes, but the campaign gives Hitler national publicity and respectable allies."],img:"young",cap:"\"Unto the third generation you must slave!\" Poster for the 1929 petition.",port:1},
+// ---------------- 1930
+{d:"1930-03-27",l:"pol",big:1,h:"The Grand Coalition breaks",p:["SPD and DVP split over raising unemployment insurance contributions by half a percentage point. On 30 March Hindenburg appoints Heinrich Brüning (Centre) to head a cabinet that relies on the president, not on a Reichstag majority."],img:"bruening",cap:"Heinrich Brüning, Reich Chancellor 1930–1932.",port:1},
+{d:"1930-07-16",l:"pol",h:"Article 48 becomes routine",p:["When the Reichstag rejects his budget, Brüning enacts it by emergency decree; when the Reichstag revokes the decree, he has it dissolved. Decrees outnumber laws within two years: 5 in 1930, 44 in 1931, 66 in 1932."]},
+{d:"1930-06-30",l:"int",h:"Rhineland evacuated",p:["The last French troops leave Mainz, five years earlier than Versailles required. One of Stresemann's goals is reached after his death."]},
+{d:"1930-09-14",l:"pol",big:1,h:"The Nazi breakthrough",p:["The NSDAP jumps from 12 to 107 seats and 18.3% of the vote, the second-largest party. The KPD wins 77 seats. Foreign investors pull money out of Germany in the weeks that follow."],img:"poster1930",cap:"SPD poster, September 1930: \"These are the enemies of democracy! Away with them!\"",port:1},
+{d:"1930",l:"eco",h:"Brüning's deflation",p:["To balance the budget and prove Germany cannot pay reparations, Brüning cuts wages, salaries, pensions and benefits by decree while raising taxes. Demand collapses further."],stat:["3.1 m","registered unemployed, 1930 average"]},
+// ---------------- 1931
+{d:"1931-03-21",l:"int",h:"Customs union with Austria",p:["A planned Austro-German customs union is denounced by France as a step toward Anschluss. The World Court rules against it in September."]},
+{d:"1931-05-11",l:"int",h:"Credit-Anstalt collapses",p:["Austria's largest bank fails in Vienna. Panic spreads across Central Europe as foreign creditors pull out."]},
+{d:"1931-06-20",l:"int",h:"Hoover Moratorium",p:["US President Hoover proposes a one-year pause on all reparations and inter-Allied war debts. France delays its agreement for two weeks, during which German reserves drain away."]},
+{d:"1931-07-13",l:"eco",big:1,h:"The banking crisis",p:["The Darmstädter und Nationalbank (Danat) fails. The government closes all banks and savings banks for two days and introduces exchange controls. Germany's link with the world's capital markets is cut."],img:"bank",cap:"Queue outside a Berlin savings bank, 13 July 1931."},
+{d:"1931-09-21",l:"int",h:"Britain leaves the gold standard",p:["The pound is devalued by about a quarter. Germany keeps its official parity and becomes less competitive."]},
+{d:"1931-10-11",l:"pol",h:"Harzburg Front",p:["NSDAP, DNVP, Stahlhelm and industrial and aristocratic figures rally at Bad Harzburg against the \"system\". Five days later Brüning survives a no-confidence vote by 25 votes."]},
+{d:"1931",l:"eco",h:"Industrial output halves",p:["By 1932 industrial production is about 40% below its 1928 level, and foreign trade has fallen by more than half."],stat:["4.5 m","registered unemployed, 1931 average"]},
+// ---------------- 1932
+{d:"1932-02",l:"eco",big:1,h:"One worker in three without a job",p:["Registered unemployment peaks at over 6 million. Counting short-time workers and those who never registered, the real figure is higher still. Many long-term unemployed exhaust insurance and fall onto municipal welfare."],img:"sa",cap:"Unemployed SA men in Berlin, 1932. The SA offered food, uniforms and a place to sleep.",stat:["6.1 m","registered unemployed, February 1932"],chart:"jobs"},
+{d:"1932-04-10",l:"pol",h:"Hindenburg re-elected",p:["Now backed by the SPD and Centre as the lesser evil, the 84-year-old defeats Hitler in the run-off, 53.0% to 36.8%, with Thälmann at 10.2%. Three days later the SA and SS are banned."]},
+{d:"1932-05-30",l:"pol",h:"Brüning dismissed",p:["Hindenburg drops him, in Brüning's later words, \"a hundred metres before the finish\". Kurt von Schleicher, the general who now pulls the strings, chooses Franz von Papen, a Catholic aristocrat with no party behind him, as chancellor."],img:"papen",cap:"Franz von Papen, 1933.",port:1},
+{d:"1932-06-16",l:"int",big:1,h:"Lausanne ends reparations",p:["The conference (16 June – 9 July) cancels reparations in return for a final payment of 3 billion Reichsmarks, which is never made. Brüning's goal is reached, a month after his fall."],img:"lausanne",cap:"The French delegation's side of the table, Lausanne, 16 June 1932."},
+{d:"1932-07-17",l:"pol",h:"Altona Bloody Sunday",p:["An SA march through a working-class district of Altona ends in a gun battle; 18 people die. Papen had lifted the SA ban in mid-June."]},
+{d:"1932-07-20",l:"pol",big:1,h:"Preußenschlag: the coup against Prussia",p:["Using Altona as a pretext, Papen deposes the SPD-led government of Prussia, the largest state and the republic's strongest bastion, and makes himself Reich Commissioner. The SPD and unions do not resist."],img:"preussenschlag",cap:"Berliners read the state-of-emergency decree, July 1932."},
+{d:"1932-07-31",l:"pol",big:1,h:"NSDAP largest party",p:["The NSDAP wins 37.3% and 230 of 608 seats, its best result in a free election. On 13 August Hindenburg refuses to make Hitler chancellor."]},
+{d:"1932-09-04",l:"eco",h:"Papen's recovery programme",p:["Tax vouchers and wage subsidies are meant to restart hiring. The first work-creation schemes come too late to change the political picture."]},
+{d:"1932-09-12",l:"pol",h:"512 to 42",p:["The Reichstag passes a KPD motion of no confidence in Papen by the largest margin in its history. He had already obtained a dissolution order."]},
+{d:"1932-11-03",l:"eco",h:"Berlin transport strike",p:["Nazis and Communists jointly strike against wage cuts at the Berlin transport company (BVG), paralysing the city in the days before the election."]},
+{d:"1932-11-06",l:"pol",h:"The Nazi vote falls",p:["The NSDAP loses two million votes and 34 seats (33.1%); the KPD rises to 100 seats. The party is in debt and Gregor Strasser resigns his offices on 8 December."]},
+{d:"1932-12-03",l:"pol",h:"Schleicher becomes chancellor",p:["The general tries to build a \"cross-front\" from the unions to the Strasser wing of the NSDAP. Neither side joins."],img:"schleicher",cap:"Kurt von Schleicher, 1932.",port:1},
+{d:"1932-12-11",l:"int",h:"Equality of rights in armaments",p:["After Germany walks out of the Geneva Disarmament Conference, Britain, France, Italy and the US accept the principle of German military equality \"in a system which would provide security for all nations\"."]},
+// ---------------- 1933
+{d:"1933-01-04",l:"pol",h:"Meeting in Cologne",p:["Papen and Hitler meet secretly at the house of banker Kurt von Schröder and agree in principle to work together against Schleicher."]},
+{d:"1933-01-15",l:"pol",h:"Lippe state election",p:["The NSDAP pours its resources into a tiny state and wins 39.5%, enough to claim momentum after November."]},
+{d:"1933-01-28",l:"pol",big:1,h:"Schleicher resigns",p:["Hindenburg refuses him a dissolution and another period of rule by decree. Papen, Oskar von Hindenburg and State Secretary Meissner negotiate the new cabinet."]},
+{d:"1933-01",l:"eco",h:"The slump bottoms out",p:["Industrial production and employment begin to recover slowly from late 1932. The new government will claim credit for programmes already under way."],stat:["6.0 m","registered unemployed, January 1933"]},
+{d:"1933-01-30",l:"int",h:"Watching from abroad",p:["Many foreign observers, like the German conservatives, expect Hitler to be contained or to fail. Germany leaves the League of Nations and the disarmament conference in October 1933."]}
+];
+
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=d=>{const [y,m,dd]=d.split("-");return dd?`${+dd} ${MON[m-1]} ${y}`:m?`${MON[m-1]} ${y}`:y};
+const sortKey=d=>{const [y,m="12",dd="28"]=d.split("-");return `${y}-${m.padStart(2,"0")}-${dd.padStart(2,"0")}`};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function credHTML(k){const c=CRED[k];return c?`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>`:""}
+function fig(e){
+  if(!e.img)return"";const c=CRED[e.img]||[0,0,4,3];
+  return `<figure><img loading="lazy" src="img/${e.img}.jpg" width="${c[2]}" height="${c[3]}" alt="${esc(e.cap).replace(/"/g,"&quot;")}"><figcaption>${esc(e.cap)} <span class="c">${credHTML(e.img)}</span></figcaption></figure>`;
+}
+function card(e){
+  const stat=e.stat?`<span class="stat">${e.stat[0]}<small>${e.stat[1]}</small></span>`:"";
+  const chart=e.chart==="fx"?fxChart():e.chart==="jobs"?jobsChart():"";
+  return `<article class="ev${e.big?" big":""}${e.port?" portrait":""}" data-lane="${e.l}">
+   <div class="date">${fmt(e.d)}<span class="tag">${LANES[e.l]}</span></div>
+   <h3>${e.h}</h3>${e.p.map(t=>`<p>${t}</p>`).join("")}${stat}${chart}${fig(e)}</article>`;
+}
+
+/* ---- charts ---- */
+function fxChart(){
+  const pts=[["Nov 18",7.4],["Jul 19",14],["Jan 20",64.8],["Jul 20",39.5],["Jan 21",64.9],["Jul 21",76.7],["Jan 22",191.8],["Jul 22",493.2],["Jan 23",17972],["Jul 23",353412],["Aug 23",4620455],["Sep 23",98860000],["Oct 23",25260208000],["Nov 23",4.2e12]];
+  // x: months since Nov 1918
+  const mi=s=>{const [m,y]=s.split(" ");return ((+y+1900)-1918)*12+MON.indexOf(m)-10};
+  const W=320,H=190,L=44,R=10,T=10,B=24,maxM=60;
+  const x=m=>L+(W-L-R)*m/maxM, y=v=>T+(H-T-B)*(1-Math.log10(v)/13);
+  const ticks=[[1,"1"],[1e3,"1,000"],[1e6,"1 m"],[1e9,"1 bn"],[1e12,"1 tn"]];
+  let g=ticks.map(([v,l])=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+3}" text-anchor="end">${l}</text>`).join("");
+  const yrs=[1919,1920,1921,1922,1923].map(Y=>{const m=(Y-1918)*12-10;return `<text x="${x(m)}" y="${H-8}" text-anchor="middle">${Y}</text>`}).join("");
+  const p=pts.map(([s,v])=>[x(mi(s)),y(v)]);
+  const d=p.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join("");
+  const area=d+`L${p[p.length-1][0].toFixed(1)} ${y(1)}L${p[0][0].toFixed(1)} ${y(1)}Z`;
+  const e=p[p.length-1];
+  return `<div class="chart" role="img" aria-label="Paper marks per US dollar on a logarithmic scale, rising from 7.4 in November 1918 to 4.2 trillion in November 1923">
+  <svg viewBox="0 0 ${W} ${H}"><g class="grid">${g}</g>${yrs}
+  <path d="${area}" fill="var(--c)" opacity=".14"/><path d="${d}" fill="none" stroke="var(--c)" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="${e[0]}" cy="${e[1]}" r="4" fill="var(--c)"/><text class="lbl" x="${e[0]-6}" y="${e[1]+4}" text-anchor="end">4.2 tn</text>
+  <circle cx="${p[0][0]}" cy="${p[0][1]}" r="3" fill="var(--c)"/><text class="lbl" x="${p[0][0]+5}" y="${p[0][1]-6}">7.4</text></svg>
+  <div class="note">Marks per US dollar, log scale: each gridline is ×1,000</div></div>`;
+}
+function jobsChart(){
+  const d=[["1928",1.39],["1929",1.90],["1930",3.08],["1931",4.52],["1932",5.60]];
+  const W=320,H=170,L=30,R=6,T=16,B=22,max=7,bw=(W-L-R)/d.length;
+  const y=v=>T+(H-T-B)*(1-v/max);
+  let g=[0,2,4,6].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+3}" text-anchor="end">${v} m</text>`).join("");
+  const bars=d.map(([l,v],i)=>{const bx=L+i*bw+bw*.18,w=bw*.64;return `<rect x="${bx}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" fill="var(--c)" opacity="${i==4?1:.55}"/><text class="lbl" x="${bx+w/2}" y="${y(v)-5}" text-anchor="middle">${v.toFixed(1)}</text><text x="${bx+w/2}" y="${H-7}" text-anchor="middle">${l}</text>`}).join("");
+  return `<div class="chart" role="img" aria-label="Registered unemployed, annual averages: 1.4 million in 1928 rising to 5.6 million in 1932"><svg viewBox="0 0 ${W} ${H}"><g class="grid">${g}</g>${bars}</svg><div class="note">Registered unemployed, annual average, millions</div></div>`;
+}
+
+/* ---- timeline render ---- */
+const byYear={};E.forEach(e=>{const y=e.d.slice(0,4);(byYear[y]=byYear[y]||[]).push(e)});
+Object.values(byYear).forEach(a=>a.sort((a,b)=>sortKey(a.d)<sortKey(b.d)?-1:1));
+const main=document.getElementById("timeline");
+const mq=matchMedia("(max-width:860px)");
+function render(){
+  main.innerHTML=Object.keys(byYear).sort().map(y=>{
+    const lab=`<div class="year-label" id="y${y}">${y}<span>${YEARS[y]||""}</span></div>`;
+    if(mq.matches) return `<section class="year" aria-label="${y}">${lab}<div class="stream">${byYear[y].map(card).join("")}</div></section>`;
+    return `<section class="year" aria-label="${y}">${lab}${["pol","int","eco"].map(l=>`<div class="col" data-lane="${l}">${byYear[y].filter(e=>e.l===l).map(card).join("")}</div>`).join("")}</section>`;
+  }).join("");
+}
+render();(mq.addEventListener?mq.addEventListener("change",render):mq.addListener(render));
+
+document.querySelectorAll("[data-cred]").forEach(el=>el.innerHTML=credHTML(el.dataset.cred));
+
+/* ---- sticky offsets ---- */
+const lb=document.querySelector(".lanebar");const setLb=()=>document.documentElement.style.setProperty("--lb",lb.offsetHeight+"px");setLb();addEventListener("resize",setLb);if(document.fonts)document.fonts.ready.then(setLb);
+/* ---- lane toggles ---- */
+document.querySelectorAll(".lane-btn").forEach(b=>b.addEventListener("click",()=>{
+  const on=b.getAttribute("aria-pressed")==="true";
+  if(on&&document.querySelectorAll('.lane-btn[aria-pressed="true"]').length===1)return;
+  b.setAttribute("aria-pressed",String(!on));document.body.classList.toggle("hide-"+b.dataset.lane,on);
+}));
+
+/* ---- chancellor ribbon ---- */
+(function(){
+  const t0=Date.UTC(1918,10,9),t1=Date.UTC(1933,0,30),span=t1-t0;
+  const P=s=>{const [y,m,d]=s.split("-");return Date.UTC(+y,m-1,+d)};
+  const pct=s=>((P(s)-t0)/span*100);
+  const C=[["1918-11-10","1919-02-13","Ebert (Council)","pres"],["1919-02-13","1919-06-21","Scheidemann"],["1919-06-21","1920-03-27","Bauer"],["1920-03-27","1920-06-25","Müller"],["1920-06-25","1921-05-10","Fehrenbach"],["1921-05-10","1922-11-22","Wirth"],["1922-11-22","1923-08-13","Cuno"],["1923-08-13","1923-11-30","Stresemann"],["1923-11-30","1925-01-15","Marx"],["1925-01-15","1926-05-17","Luther"],["1926-05-17","1928-06-28","Marx"],["1928-06-28","1930-03-30","Müller"],["1930-03-30","1932-06-01","Brüning"],["1932-06-01","1932-12-03","Papen"],["1932-12-03","1933-01-30","Schleicher","last"]];
+  let h="";
+  for(let y=1919;y<=1933;y++){const p=pct(`${y}-01-01`);h+=`<div class="tick" style="left:${p}%"></div><div class="yr" style="left:${p}%">${y}</div>`}
+  C.forEach((c,i)=>{const a=pct(c[0]),b=pct(c[1]);const short=b-a<4.2;
+    h+=`<div class="seg ${c[3]||(i%2?"":"alt")}" style="left:${a}%;width:${b-a}%" title="${c[2]}: ${fmt(c[0])} – ${fmt(c[1])}">${short?"":c[2]}</div>`;
+    if(short)h+=`<div class="lab" style="left:${a}%;top:${60+(i%2)*14}px">${c[2]}</div>`;});
+  document.getElementById("ribbon").innerHTML=h;
+})();
+
+/* ---- Reichstag seats ---- */
+(function(){
+  const parties=[["KPD / USPD","--kpd"],["SPD","--spd"],["DDP / DStP","--ddp"],["Centre / BVP","--zen"],["DVP","--dvp"],["DNVP","--dnvp"],["NSDAP","--nazi"],["Others","--oth"]];
+  const R=[["Jan 1919",[22,165,75,91,19,44,0,7]],["Jun 1920",[88,102,39,85,65,71,0,9]],["May 1924",[62,100,28,81,45,95,32,29]],["Dec 1924",[45,131,32,88,51,103,14,29]],["May 1928",[54,153,25,77,45,73,12,52]],["Sep 1930",[77,143,20,87,30,41,107,72]],["Jul 1932",[89,133,4,97,7,37,230,11]],["Nov 1932",[100,121,2,90,11,52,196,12]]];
+  document.getElementById("seats").innerHTML=R.map(([lab,s])=>{const tot=s.reduce((a,b)=>a+b,0);
+    return `<div class="el">${lab}<br>${tot} seats</div><div class="bar" role="img" aria-label="${lab}: ${parties.map((p,i)=>p[0]+" "+s[i]).join(", ")}">${s.map((v,i)=>v?`<i style="width:${v/tot*100}%;background:var(${parties[i][1]})" title="${parties[i][0]}: ${v} seats"></i>`:"").join("")}</div><div class="ns">${s[6]?(s[6]/tot*100).toFixed(1)+"%":"–"}</div>`}).join("");
+  document.getElementById("legend").innerHTML=parties.map(p=>`<span><i style="background:var(${p[1]})"></i>${p[0]}</span>`).join("")+`<span><i style="border-left:1.5px dashed var(--ink);width:2px;background:none"></i>Majority</span>`;
+})();
+</script>
+
+</body></html>
