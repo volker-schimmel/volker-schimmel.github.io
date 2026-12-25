@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Logic Sim</title>
+<meta name="description" content="Wire up logic gates, watch the signals flow and pack circuits into chips you can reuse.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23124a52'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23e2b64a'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.schimmel.live/logic-sim/">
+<!-- Based on the idea of Sebastian Lague's Digital Logic Sim: https://github.com/SebLague/Digital-Logic-Sim -->
+<style>@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2")}</style>
+<style>
+  :root {
+    --bg-deep: #0a0c12;
+    --bg-canvas: #0f1219;
+    --bg-panel: #161a24;
+    --bg-elevated: #1d2230;
+    --bg-hover: #252b3b;
+    --border: #2a3144;
+    --border-bright: #3a445e;
+    --text-primary: #e8eaf2;
+    --text-secondary: #8a93a8;
+    --text-dim: #545d72;
+    --on: #00d9ff;
+    --on-soft: rgba(0, 217, 255, 0.18);
+    --on-glow: rgba(0, 217, 255, 0.55);
+    --off: #3d4660;
+    --warn: #ffb454;
+    --danger: #ff5470;
+    --success: #5cd9a3;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 13px;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #app {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== TOOLBAR ===== */
+  #toolbar {
+    flex: 0 0 auto;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 18px;
+    padding-right: 18px;
+    border-right: 1px solid var(--border);
+  }
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--on);
+    background: var(--on-soft);
+    border-radius: 3px;
+    position: relative;
+    box-shadow: 0 0 10px var(--on-glow);
+  }
+  .brand-mark::before, .brand-mark::after {
+    content: '';
+    position: absolute;
+    background: var(--on);
+    box-shadow: 0 0 4px var(--on-glow);
+  }
+  .brand-mark::before {
+    left: -6px; top: 50%;
+    width: 6px; height: 1.5px;
+    transform: translateY(-50%);
+  }
+  .brand-mark::after {
+    right: -6px; top: 50%;
+    width: 6px; height: 1.5px;
+    transform: translateY(-50%);
+  }
+  .brand-text {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-primary);
+  }
+  .brand-text span { color: var(--on); }
+
+  .group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 10px;
+    border-right: 1px solid var(--border);
+    height: 32px;
+  }
+  .group:last-child { border-right: none; }
+
+  .group-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-right: 6px;
+  }
+
+  .btn {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    transition: all 0.12s ease;
+    white-space: nowrap;
+    height: 28px;
+  }
+  .btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-bright);
+    color: var(--on);
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn.gate {
+    min-width: 50px;
+    text-align: center;
+  }
+
+  .btn.chip {
+    background: rgba(0, 217, 255, 0.06);
+    border-color: rgba(0, 217, 255, 0.3);
+    color: #b8e8ff;
+  }
+  .btn.chip:hover {
+    background: rgba(0, 217, 255, 0.12);
+    border-color: var(--on);
+    color: var(--on);
+  }
+
+  .btn.success {
+    color: var(--success);
+    border-color: rgba(92, 217, 163, 0.3);
+  }
+  .btn.success:hover {
+    background: rgba(92, 217, 163, 0.1);
+    border-color: var(--success);
+  }
+
+  .btn.danger {
+    color: var(--danger);
+    border-color: rgba(255, 84, 112, 0.25);
+  }
+  .btn.danger:hover {
+    background: rgba(255, 84, 112, 0.1);
+    border-color: var(--danger);
+  }
+
+  /* ===== CANVAS ===== */
+  #canvas-wrap {
+    flex: 1 1 auto;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at top, rgba(0, 217, 255, 0.04), transparent 60%),
+      var(--bg-canvas);
+  }
+
+  #canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+  }
+
+  /* ===== STATUS BAR ===== */
+  #statusbar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(10,12,18,0.95), rgba(10,12,18,0));
+    padding: 16px 18px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    font-size: 10.5px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+  }
+  #hint {
+    color: var(--text-secondary);
+  }
+  #hint kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    margin: 0 1px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 10px;
+    color: var(--text-primary);
+  }
+  #stats {
+    text-align: right;
+    font-feature-settings: "tnum";
+  }
+  #stats span { color: var(--on); margin-left: 4px; }
+
+  /* ===== MODAL ===== */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 12, 0.7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .modal-bg.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    padding: 24px 26px;
+    min-width: 340px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,217,255,0.05);
+    transform: translateY(8px);
+    transition: transform 0.18s ease;
+  }
+  .modal-bg.show .modal { transform: translateY(0); }
+  .modal h3 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--on);
+    text-transform: uppercase;
+  }
+  .modal p {
+    margin: 0 0 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .modal input {
+    width: 100%;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    outline: none;
+    transition: border-color 0.12s;
+  }
+  .modal input:focus {
+    border-color: var(--on);
+    box-shadow: 0 0 0 3px var(--on-soft);
+  }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    justify-content: flex-end;
+  }
+
+  /* Empty state */
+  #empty-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  #empty-state.hidden { opacity: 0; }
+  #empty-state .big {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  #empty-state .small {
+    font-size: 11px;
+    color: var(--text-dim);
+    max-width: 360px;
+    line-height: 1.7;
+  }
+  #empty-state .small kbd {
+    color: var(--on);
+    background: var(--on-soft);
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,217,255,0.2);
+    font-family: inherit;
+    font-size: 10.5px;
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="toolbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">LOGIC<span>.</span>SIM</div>
+    </div>
+
+    <div class="group">
+      <span class="group-label">Gates</span>
+      <button class="btn gate" data-gate="AND">AND</button>
+      <button class="btn gate" data-gate="OR">OR</button>
+      <button class="btn gate" data-gate="NOT">NOT</button>
+      <button class="btn gate" data-gate="NAND">NAND</button>
+      <button class="btn gate" data-gate="NOR">NOR</button>
+      <button class="btn gate" data-gate="XOR">XOR</button>
+    </div>
+
+    <div class="group">
+      <span class="group-label">I/O</span>
+      <button class="btn" data-action="addInput">+ INPUT</button>
+      <button class="btn" data-action="addOutput">+ OUTPUT</button>
+    </div>
+
+    <div class="group" id="chip-group">
+      <span class="group-label">Chips</span>
+      <span id="chip-list"></span>
+      <button class="btn success" data-action="saveChip">⊞ Save Chip</button>
+    </div>
+
+    <div class="group">
+      <button class="btn danger" data-action="clear">Clear</button>
+    </div>
+  </div>
+
+  <div id="canvas-wrap">
+    <canvas id="canvas"></canvas>
+    <div id="empty-state">
+      <div class="big">EMPTY CIRCUIT</div>
+      <div class="small">
+        Click a <kbd>GATE</kbd> in the toolbar to place it · drag from a pin to wire ·
+        click an input pin to toggle · right-click anything to delete
+      </div>
+    </div>
+    <div id="statusbar">
+      <div id="hint">drag from pin to pin to wire · click input to toggle · right-click to delete</div>
+      <div id="stats">nodes <span id="stat-nodes">0</span> · wires <span id="stat-wires">0</span> · chips <span id="stat-chips">0</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Save as Chip</h3>
+    <p id="modal-desc">All inputs and outputs on the canvas become the chip's external pins. Internal gates are packaged.</p>
+    <input type="text" id="modal-input" placeholder="e.g. FullAdder, Latch, Mux2">
+    <div class="modal-actions">
+      <button class="btn" id="modal-cancel">Cancel</button>
+      <button class="btn success" id="modal-confirm">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ============================================================
+// CANVAS SETUP
+// ============================================================
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const wrap = document.getElementById('canvas-wrap');
+let dpr = Math.max(1, window.devicePixelRatio || 1);
+
+function resize() {
+  const r = wrap.getBoundingClientRect();
+  canvas.width = Math.floor(r.width * dpr);
+  canvas.height = Math.floor(r.height * dpr);
+  canvas.style.width = r.width + 'px';
+  canvas.style.height = r.height + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+
+// ============================================================
+// DATA MODEL
+// ============================================================
+let nextId = 1;
+const nodes = new Map();        // id -> node
+const wires = [];               // {from: pinRef, to: pinRef}
+const pinStates = new Map();    // "id:kind:idx" -> 0|1
+const chipDefs = new Map();     // name -> definition
+
+// Theme palette for chips
+const chipPalette = [
+  '#00d9ff', '#5cd9a3', '#ffb454', '#ff5470',
+  '#b88aff', '#ffd866', '#54d9ff', '#ff8a8a'
+];
+let chipColorIdx = 0;
+
+function pinKey(p) { return p.nodeId + ':' + p.kind + ':' + p.index; }
+function getPinState(p) { return pinStates.get(pinKey(p)) || 0; }
+function setPinState(p, v) { pinStates.set(pinKey(p), v); }
+
+function getNumInputs(node) {
+  if (node.kind === 'gate') return node.gateType === 'NOT' ? 1 : 2;
+  if (node.kind === 'io_in') return 0;
+  if (node.kind === 'io_out') return 1;
+  if (node.kind === 'chip') return chipDefs.get(node.defName).inputs.length;
+  return 0;
+}
+function getNumOutputs(node) {
+  if (node.kind === 'gate') return 1;
+  if (node.kind === 'io_in') return 1;
+  if (node.kind === 'io_out') return 0;
+  if (node.kind === 'chip') return chipDefs.get(node.defName).outputs.length;
+  return 0;
+}
+
+function makeGate(type, x, y) {
+  const id = nextId++;
+  const n = {
+    id, kind: 'gate', gateType: type,
+    x, y, w: 64, h: 44,
+  };
+  nodes.set(id, n);
+  return n;
+}
+
+function makeIOIn(x, y) {
+  const id = nextId++;
+  const n = { id, kind: 'io_in', x, y, w: 28, h: 28, state: 0 };
+  nodes.set(id, n);
+  return n;
+}
+
+function makeIOOut(x, y) {
+  const id = nextId++;
+  const n = { id, kind: 'io_out', x, y, w: 28, h: 28, state: 0 };
+  nodes.set(id, n);
+  return n;
+}
+
+function makeChipInstance(defName, x, y) {
+  const def = chipDefs.get(defName);
+  const id = nextId++;
+  const maxPins = Math.max(def.inputs.length, def.outputs.length);
+  const h = Math.max(50, maxPins * 22 + 12);
+  const w = Math.max(80, def.name.length * 9 + 24);
+  // Deep clone every internal node (recursively for nested chips)
+  const internalNodes = new Map();
+  for (const [origId, origNode] of def.internalNodes.entries()) {
+    internalNodes.set(origId, cloneNode(origNode));
+  }
+  const n = {
+    id, kind: 'chip', defName, x, y, w, h,
+    internalNodes,
+    internalPinStates: new Map(),
+  };
+  nodes.set(id, n);
+  return n;
+}
+
+// Recursively deep-copy a node so that nested chips don't share state.
+// Resets per-instance state (pin states, io_in/io_out state) appropriately.
+function cloneNode(n) {
+  const copy = { ...n };
+  if (n.kind === 'chip') {
+    copy.internalNodes = new Map();
+    for (const [k, v] of n.internalNodes.entries()) {
+      copy.internalNodes.set(k, cloneNode(v));
+    }
+    copy.internalPinStates = new Map();
+  }
+  // io_in / io_out state is fine to copy (will be set by sim each tick)
+  return copy;
+}
+
+function getPinPos(pin) {
+  const n = nodes.get(pin.nodeId);
+  if (!n) return null;
+  if (n.kind === 'io_in') {
+    // Output pin on right side of switch
+    return { x: n.x + n.w / 2 + 5, y: n.y };
+  }
+  if (n.kind === 'io_out') {
+    // Input pin on left side of light
+    return { x: n.x - n.w / 2 - 5, y: n.y };
+  }
+  // Gate or chip: rectangular layout, x,y is top-left
+  if (pin.kind === 'in') {
+    const num = getNumInputs(n);
+    return { x: n.x, y: n.y + (pin.index + 1) * n.h / (num + 1) };
+  } else {
+    const num = getNumOutputs(n);
+    return { x: n.x + n.w, y: n.y + (pin.index + 1) * n.h / (num + 1) };
+  }
+}
+
+function getNodeBounds(n) {
+  if (n.kind === 'io_in' || n.kind === 'io_out') {
+    return { x: n.x - n.w / 2, y: n.y - n.h / 2, w: n.w, h: n.h };
+  }
+  return { x: n.x, y: n.y, w: n.w, h: n.h };
+}
+
+// ============================================================
+// SIMULATION
+// One unified context-based simulator that recurses into chips.
+// ============================================================
+function simulateContext(localNodes, localWires, localPS) {
+  const get = (p) => localPS.get(p.nodeId + ':' + p.kind + ':' + p.index) || 0;
+  const set = (p, v) => localPS.set(p.nodeId + ':' + p.kind + ':' + p.index, v);
+
+  // 1) Propagate wires (from output pin -> input pin)
+  for (const w of localWires) set(w.to, get(w.from));
+
+  // 2) Evaluate every node
+  for (const node of localNodes.values()) {
+    if (node.kind === 'gate') {
+      const out = { nodeId: node.id, kind: 'out', index: 0 };
+      if (node.gateType === 'NOT') {
+        const a = get({ nodeId: node.id, kind: 'in', index: 0 });
+        set(out, a ? 0 : 1);
+      } else {
+        const a = get({ nodeId: node.id, kind: 'in', index: 0 });
+        const b = get({ nodeId: node.id, kind: 'in', index: 1 });
+        let r = 0;
+        switch (node.gateType) {
+          case 'AND': r = a & b; break;
+          case 'OR':  r = a | b; break;
+          case 'NAND':r = 1 - (a & b); break;
+          case 'NOR': r = 1 - (a | b); break;
+          case 'XOR': r = a ^ b; break;
+        }
+        set(out, r);
+      }
+    } else if (node.kind === 'io_in') {
+      set({ nodeId: node.id, kind: 'out', index: 0 }, node.state);
+    } else if (node.kind === 'io_out') {
+      node.state = get({ nodeId: node.id, kind: 'in', index: 0 });
+    } else if (node.kind === 'chip') {
+      const def = chipDefs.get(node.defName);
+      if (!def) continue;
+      // Push external input states into internal io_in nodes
+      for (let i = 0; i < def.inputs.length; i++) {
+        const ext = get({ nodeId: node.id, kind: 'in', index: i });
+        const internal = node.internalNodes.get(def.inputs[i].internalNodeId);
+        if (internal) internal.state = ext;
+      }
+      // Run several internal iterations so signals can settle
+      for (let iter = 0; iter < 12; iter++) {
+        simulateContext(node.internalNodes, def.internalWires, node.internalPinStates);
+      }
+      // Read internal io_out states out to the chip's external out pins
+      for (let i = 0; i < def.outputs.length; i++) {
+        const internal = node.internalNodes.get(def.outputs[i].internalNodeId);
+        if (internal) set({ nodeId: node.id, kind: 'out', index: i }, internal.state);
+      }
+    }
+  }
+}
+
+function simulate() {
+  // Iterate enough times for signals to propagate through long chains
+  for (let i = 0; i < 24; i++) simulateContext(nodes, wires, pinStates);
+}
+
+// ============================================================
+// HIT TESTING
+// ============================================================
+const PIN_R = 5;
+const PIN_HIT_R = 10;
+
+function hitTestPin(mx, my) {
+  // Returns { nodeId, kind, index } or null
+  for (const node of nodes.values()) {
+    const numIn = getNumInputs(node);
+    const numOut = getNumOutputs(node);
+    for (let i = 0; i < numIn; i++) {
+      const p = { nodeId: node.id, kind: 'in', index: i };
+      const pos = getPinPos(p);
+      if (Math.hypot(mx - pos.x, my - pos.y) < PIN_HIT_R) return p;
+    }
+    for (let i = 0; i < numOut; i++) {
+      const p = { nodeId: node.id, kind: 'out', index: i };
+      const pos = getPinPos(p);
+      if (Math.hypot(mx - pos.x, my - pos.y) < PIN_HIT_R) return p;
+    }
+  }
+  return null;
+}
+
+function hitTestNode(mx, my) {
+  // Iterate in reverse so top items hit first
+  const arr = [...nodes.values()];
+  for (let i = arr.length - 1; i >= 0; i--) {
+    const n = arr[i];
+    const b = getNodeBounds(n);
+    if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) return n;
+  }
+  return null;
+}
+
+function hitTestWire(mx, my) {
+  // Sample bezier path and check distance
+  const tol = 6;
+  for (let wi = wires.length - 1; wi >= 0; wi--) {
+    const w = wires[wi];
+    const a = getPinPos(w.from);
+    const b = getPinPos(w.to);
+    if (!a || !b) continue;
+    const dx = Math.max(40, Math.abs(b.x - a.x) * 0.5);
+    const c1 = { x: a.x + dx, y: a.y };
+    const c2 = { x: b.x - dx, y: b.y };
+    let prev = a;
+    for (let t = 0.05; t <= 1.001; t += 0.05) {
+      const tt = 1 - t;
+      const x = tt*tt*tt*a.x + 3*tt*tt*t*c1.x + 3*tt*t*t*c2.x + t*t*t*b.x;
+      const y = tt*tt*tt*a.y + 3*tt*tt*t*c1.y + 3*tt*t*t*c2.y + t*t*t*b.y;
+      // Distance from point to segment prev->current
+      const d = pointToSegment(mx, my, prev.x, prev.y, x, y);
+      if (d < tol) return wi;
+      prev = { x, y };
+    }
+  }
+  return -1;
+}
+
+function pointToSegment(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const len2 = dx*dx + dy*dy;
+  if (len2 === 0) return Math.hypot(px - x1, py - y1);
+  let t = ((px - x1) * dx + (py - y1) * dy) / len2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (x1 + t*dx), py - (y1 + t*dy));
+}
+
+// ============================================================
+// INTERACTION STATE
+// ============================================================
+let interaction = { type: 'idle' };
+let mouseX = 0, mouseY = 0;
+let hoverPin = null;
+let hoverNode = null;
+
+function getMousePos(ev) {
+  const r = canvas.getBoundingClientRect();
+  return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+}
+
+canvas.addEventListener('mousedown', (ev) => {
+  const pos = getMousePos(ev);
+  mouseX = pos.x; mouseY = pos.y;
+
+  if (ev.button === 2) {
+    // Right click: delete
+    const pin = hitTestPin(pos.x, pos.y);
+    if (pin) {
+      // Delete wires connected to this pin
+      for (let i = wires.length - 1; i >= 0; i--) {
+        const w = wires[i];
+        if ((w.from.nodeId === pin.nodeId && w.from.kind === pin.kind && w.from.index === pin.index) ||
+            (w.to.nodeId === pin.nodeId && w.to.kind === pin.kind && w.to.index === pin.index)) {
+          wires.splice(i, 1);
+        }
+      }
+      ev.preventDefault();
+      return;
+    }
+    const wIdx = hitTestWire(pos.x, pos.y);
+    if (wIdx >= 0) { wires.splice(wIdx, 1); ev.preventDefault(); return; }
+    const node = hitTestNode(pos.x, pos.y);
+    if (node) deleteNode(node);
+    ev.preventDefault();
+    return;
+  }
+
+  // Left click
+  const pin = hitTestPin(pos.x, pos.y);
+  if (pin) {
+    interaction = { type: 'wiring', start: pin };
+    return;
+  }
+
+  const node = hitTestNode(pos.x, pos.y);
+  if (node) {
+    if (node.kind === 'io_in') {
+      // Toggle on click (but allow drag too: detect on mouseup if no drag)
+      interaction = {
+        type: 'maybe-toggle-or-drag',
+        node,
+        startX: pos.x, startY: pos.y,
+        offsetX: pos.x - node.x, offsetY: pos.y - node.y
+      };
+      return;
+    }
+    interaction = {
+      type: 'dragging',
+      node,
+      offsetX: pos.x - node.x,
+      offsetY: pos.y - node.y
+    };
+    return;
+  }
+});
+
+canvas.addEventListener('mousemove', (ev) => {
+  const pos = getMousePos(ev);
+  mouseX = pos.x; mouseY = pos.y;
+
+  if (interaction.type === 'maybe-toggle-or-drag') {
+    const dx = pos.x - interaction.startX;
+    const dy = pos.y - interaction.startY;
+    if (Math.abs(dx) + Math.abs(dy) > 4) {
+      interaction = {
+        type: 'dragging',
+        node: interaction.node,
+        offsetX: interaction.offsetX,
+        offsetY: interaction.offsetY
+      };
+    }
+  }
+
+  if (interaction.type === 'dragging') {
+    interaction.node.x = pos.x - interaction.offsetX;
+    interaction.node.y = pos.y - interaction.offsetY;
+    // Dock IO to sides
+    const w = canvas.clientWidth;
+    if (interaction.node.kind === 'io_in') {
+      interaction.node.x = Math.max(20, Math.min(60, interaction.node.x));
+    } else if (interaction.node.kind === 'io_out') {
+      interaction.node.x = Math.max(w - 60, Math.min(w - 20, interaction.node.x));
+    }
+  }
+
+  hoverPin = hitTestPin(pos.x, pos.y);
+  hoverNode = hoverPin ? null : hitTestNode(pos.x, pos.y);
+  canvas.style.cursor = hoverPin ? 'crosshair' :
+                         (hoverNode ? (hoverNode.kind === 'io_in' ? 'pointer' : 'move') : 'default');
+});
+
+canvas.addEventListener('mouseup', (ev) => {
+  const pos = getMousePos(ev);
+
+  if (interaction.type === 'maybe-toggle-or-drag') {
+    // Click without drag: toggle io_in
+    const n = interaction.node;
+    n.state = n.state ? 0 : 1;
+  } else if (interaction.type === 'wiring') {
+    const pin = hitTestPin(pos.x, pos.y);
+    if (pin && pin.nodeId !== interaction.start.nodeId) {
+      // Determine direction: must connect output -> input
+      let from, to;
+      if (interaction.start.kind === 'out' && pin.kind === 'in') {
+        from = interaction.start; to = pin;
+      } else if (interaction.start.kind === 'in' && pin.kind === 'out') {
+        from = pin; to = interaction.start;
+      }
+      if (from && to) {
+        // Remove any existing wire ending at the same input pin
+        for (let i = wires.length - 1; i >= 0; i--) {
+          const w = wires[i];
+          if (w.to.nodeId === to.nodeId && w.to.kind === to.kind && w.to.index === to.index) {
+            wires.splice(i, 1);
+          }
+        }
+        wires.push({ from, to });
+      }
+    }
+  }
+  interaction = { type: 'idle' };
+});
+
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// ============================================================
+// DELETION
+// ============================================================
+function deleteNode(node) {
+  // Remove wires referencing this node
+  for (let i = wires.length - 1; i >= 0; i--) {
+    const w = wires[i];
+    if (w.from.nodeId === node.id || w.to.nodeId === node.id) wires.splice(i, 1);
+  }
+  // Clear pin states
+  for (const k of Array.from(pinStates.keys())) {
+    if (k.startsWith(node.id + ':')) pinStates.delete(k);
+  }
+  nodes.delete(node.id);
+}
+
+// ============================================================
+// RENDERING
+// ============================================================
+function drawGrid() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  ctx.fillStyle = '#0f1219';
+  ctx.fillRect(0, 0, w, h);
+  // Subtle grid
+  ctx.strokeStyle = 'rgba(58, 68, 94, 0.18)';
+  ctx.lineWidth = 1;
+  const step = 28;
+  ctx.beginPath();
+  for (let x = step; x < w; x += step) {
+    ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h);
+  }
+  for (let y = step; y < h; y += step) {
+    ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5);
+  }
+  ctx.stroke();
+  // Cross marks every 4 cells
+  ctx.fillStyle = 'rgba(58, 68, 94, 0.3)';
+  for (let x = step * 4; x < w; x += step * 4) {
+    for (let y = step * 4; y < h; y += step * 4) {
+      ctx.fillRect(x - 1, y, 3, 1);
+      ctx.fillRect(x, y - 1, 1, 3);
+    }
+  }
+}
+
+function drawWire(a, b, on) {
+  const dx = Math.max(40, Math.abs(b.x - a.x) * 0.5);
+  const c1x = a.x + dx, c1y = a.y;
+  const c2x = b.x - dx, c2y = b.y;
+
+  if (on) {
+    // Glow underlay
+    ctx.strokeStyle = 'rgba(0, 217, 255, 0.18)';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.bezierCurveTo(c1x, c1y, c2x, c2y, b.x, b.y);
+    ctx.stroke();
+  }
+
+  // Main wire
+  ctx.strokeStyle = on ? '#00d9ff' : '#3d4660';
+  ctx.lineWidth = on ? 2.4 : 1.8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(a.x, a.y);
+  ctx.bezierCurveTo(c1x, c1y, c2x, c2y, b.x, b.y);
+  ctx.stroke();
+}
+
+function drawPin(x, y, on, hovered) {
+  if (on) {
+    ctx.fillStyle = 'rgba(0, 217, 255, 0.25)';
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
+  }
+  if (hovered) {
+    ctx.fillStyle = 'rgba(0, 217, 255, 0.18)';
+    ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = on ? '#00d9ff' : '#5a6378';
+  ctx.beginPath(); ctx.arc(x, y, PIN_R, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = on ? '#a8eeff' : '#1a1f2c';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(x, y, PIN_R, 0, Math.PI * 2); ctx.stroke();
+}
+
+function drawGate(n) {
+  const x = n.x, y = n.y, w = n.w, h = n.h;
+  const out = getPinState({ nodeId: n.id, kind: 'out', index: 0 });
+
+  // Shadow
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+  roundRect(ctx, x, y + 3, w, h, 5); ctx.fill();
+
+  // Body
+  ctx.fillStyle = '#1d2230';
+  roundRect(ctx, x, y, w, h, 5); ctx.fill();
+
+  // Top accent line if active
+  if (out) {
+    const grad = ctx.createLinearGradient(x, y, x + w, y);
+    grad.addColorStop(0, 'rgba(0, 217, 255, 0)');
+    grad.addColorStop(0.5, 'rgba(0, 217, 255, 0.6)');
+    grad.addColorStop(1, 'rgba(0, 217, 255, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x + 1, y + 1, w - 2, 1.5);
+  }
+
+  // Border
+  ctx.strokeStyle = out ? 'rgba(0, 217, 255, 0.5)' : '#2f364a';
+  ctx.lineWidth = 1;
+  roundRect(ctx, x + 0.5, y + 0.5, w - 1, h - 1, 5); ctx.stroke();
+
+  // Label
+  ctx.fillStyle = out ? '#e8eaf2' : '#a8b0c2';
+  ctx.font = '600 13px JetBrains Mono, monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(n.gateType, x + w / 2, y + h / 2);
+}
+
+function drawChip(n) {
+  const def = chipDefs.get(n.defName);
+  const x = n.x, y = n.y, w = n.w, h = n.h;
+  const color = def.color;
+
+  // Shadow
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+  roundRect(ctx, x, y + 3, w, h, 6); ctx.fill();
+
+  // Body
+  ctx.fillStyle = '#1d2230';
+  roundRect(ctx, x, y, w, h, 6); ctx.fill();
+
+  // Color strip on left edge
+  ctx.fillStyle = color;
+  roundRect(ctx, x, y, 4, h, { tl: 6, bl: 6, tr: 0, br: 0 });
+  ctx.fill();
+
+  // Border
+  ctx.strokeStyle = color + '55';
+  ctx.lineWidth = 1;
+  roundRect(ctx, x + 0.5, y + 0.5, w - 1, h - 1, 6);
+  ctx.stroke();
+
+  // Label
+  ctx.fillStyle = '#e8eaf2';
+  ctx.font = '700 11px JetBrains Mono, monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(def.name.toUpperCase(), x + w / 2 + 2, y + h / 2);
+}
+
+function drawIOIn(n) {
+  const cx = n.x, cy = n.y;
+  const half = n.w / 2;
+  // Body
+  ctx.fillStyle = '#1d2230';
+  roundRect(ctx, cx - half, cy - half, n.w, n.h, 6); ctx.fill();
+  // Border
+  ctx.strokeStyle = n.state ? '#00d9ff' : '#2f364a';
+  ctx.lineWidth = 1.4;
+  roundRect(ctx, cx - half + 0.5, cy - half + 0.5, n.w - 1, n.h - 1, 6); ctx.stroke();
+  // State indicator
+  if (n.state) {
+    ctx.fillStyle = 'rgba(0, 217, 255, 0.3)';
+    ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = n.state ? '#00d9ff' : '#3d4660';
+  ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+  // 1 / 0 label
+  ctx.fillStyle = n.state ? '#0a0c12' : '#161a24';
+  ctx.font = '700 9px JetBrains Mono, monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(n.state ? '1' : '0', cx, cy + 0.5);
+}
+
+function drawIOOut(n) {
+  const cx = n.x, cy = n.y;
+  const half = n.w / 2;
+  // Body
+  ctx.fillStyle = '#1d2230';
+  roundRect(ctx, cx - half, cy - half, n.w, n.h, n.w / 2); ctx.fill();
+  // Glow when on
+  if (n.state) {
+    const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 22);
+    grad.addColorStop(0, 'rgba(0, 217, 255, 0.6)');
+    grad.addColorStop(1, 'rgba(0, 217, 255, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+  }
+  // Inner circle
+  ctx.fillStyle = n.state ? '#00d9ff' : '#252b3b';
+  ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+  // Border
+  ctx.strokeStyle = n.state ? '#a8eeff' : '#2f364a';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(cx, cy, half - 1, 0, Math.PI * 2); ctx.stroke();
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  if (typeof r === 'number') r = { tl: r, tr: r, br: r, bl: r };
+  ctx.beginPath();
+  ctx.moveTo(x + r.tl, y);
+  ctx.lineTo(x + w - r.tr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r.tr);
+  ctx.lineTo(x + w, y + h - r.br);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r.br, y + h);
+  ctx.lineTo(x + r.bl, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r.bl);
+  ctx.lineTo(x, y + r.tl);
+  ctx.quadraticCurveTo(x, y, x + r.tl, y);
+  ctx.closePath();
+}
+
+function render() {
+  drawGrid();
+
+  // Wires
+  for (const w of wires) {
+    const a = getPinPos(w.from);
+    const b = getPinPos(w.to);
+    if (a && b) drawWire(a, b, getPinState(w.from));
+  }
+
+  // Active wire being drawn
+  if (interaction.type === 'wiring') {
+    const a = getPinPos(interaction.start);
+    if (a) drawWire(a, { x: mouseX, y: mouseY }, getPinState(interaction.start));
+  }
+
+  // Nodes
+  for (const node of nodes.values()) {
+    if (node.kind === 'gate') drawGate(node);
+    else if (node.kind === 'chip') drawChip(node);
+    else if (node.kind === 'io_in') drawIOIn(node);
+    else if (node.kind === 'io_out') drawIOOut(node);
+  }
+
+  // Pins (drawn on top so they're always visible)
+  for (const node of nodes.values()) {
+    const numIn = getNumInputs(node);
+    const numOut = getNumOutputs(node);
+    for (let i = 0; i < numIn; i++) {
+      const p = { nodeId: node.id, kind: 'in', index: i };
+      const pos = getPinPos(p);
+      const isHover = hoverPin && pinKey(hoverPin) === pinKey(p);
+      drawPin(pos.x, pos.y, getPinState(p), isHover);
+    }
+    for (let i = 0; i < numOut; i++) {
+      const p = { nodeId: node.id, kind: 'out', index: i };
+      const pos = getPinPos(p);
+      const isHover = hoverPin && pinKey(hoverPin) === pinKey(p);
+      drawPin(pos.x, pos.y, getPinState(p), isHover);
+    }
+  }
+}
+
+// ============================================================
+// MAIN LOOP
+// ============================================================
+function tick() {
+  simulate();
+  render();
+  document.getElementById('stat-nodes').textContent = nodes.size;
+  document.getElementById('stat-wires').textContent = wires.length;
+  document.getElementById('stat-chips').textContent = chipDefs.size;
+  document.getElementById('empty-state').classList.toggle('hidden', nodes.size > 0);
+  requestAnimationFrame(tick);
+}
+
+// ============================================================
+// TOOLBAR ACTIONS
+// ============================================================
+function spawnPos() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const x = w / 2 - 32 + (Math.random() - 0.5) * 60;
+  const y = h / 2 - 22 + (Math.random() - 0.5) * 60;
+  return { x, y };
+}
+
+document.querySelectorAll('[data-gate]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const p = spawnPos();
+    makeGate(b.dataset.gate, p.x, p.y);
+  });
+});
+
+document.querySelector('[data-action="addInput"]').addEventListener('click', () => {
+  const h = canvas.clientHeight;
+  const yPositions = [...nodes.values()].filter(n => n.kind === 'io_in').map(n => n.y);
+  let y = 80 + yPositions.length * 56;
+  if (y > h - 60) y = 80 + Math.random() * (h - 140);
+  makeIOIn(40, y);
+});
+
+document.querySelector('[data-action="addOutput"]').addEventListener('click', () => {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const yPositions = [...nodes.values()].filter(n => n.kind === 'io_out').map(n => n.y);
+  let y = 80 + yPositions.length * 56;
+  if (y > h - 60) y = 80 + Math.random() * (h - 140);
+  makeIOOut(w - 40, y);
+});
+
+document.querySelector('[data-action="clear"]').addEventListener('click', () => {
+  if (nodes.size === 0) return;
+  if (!confirm('Clear all gates and wires from the canvas?')) return;
+  nodes.clear();
+  wires.length = 0;
+  pinStates.clear();
+});
+
+// ============================================================
+// CHIP CREATION
+// ============================================================
+const modal = document.getElementById('modal');
+const modalInput = document.getElementById('modal-input');
+
+function showModal(title, desc, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  modalInput.value = '';
+  modal.classList.add('show');
+  setTimeout(() => modalInput.focus(), 100);
+  const confirm = () => {
+    const v = modalInput.value.trim();
+    if (!v) return;
+    modal.classList.remove('show');
+    cleanup();
+    onConfirm(v);
+  };
+  const cancel = () => { modal.classList.remove('show'); cleanup(); };
+  function onKey(e) {
+    if (e.key === 'Enter') confirm();
+    if (e.key === 'Escape') cancel();
+  }
+  function cleanup() {
+    document.getElementById('modal-confirm').removeEventListener('click', confirm);
+    document.getElementById('modal-cancel').removeEventListener('click', cancel);
+    modalInput.removeEventListener('keydown', onKey);
+  }
+  document.getElementById('modal-confirm').addEventListener('click', confirm);
+  document.getElementById('modal-cancel').addEventListener('click', cancel);
+  modalInput.addEventListener('keydown', onKey);
+}
+
+document.querySelector('[data-action="saveChip"]').addEventListener('click', () => {
+  const ioIns = [...nodes.values()].filter(n => n.kind === 'io_in');
+  const ioOuts = [...nodes.values()].filter(n => n.kind === 'io_out');
+  const others = [...nodes.values()].filter(n => n.kind === 'gate' || n.kind === 'chip');
+
+  if (ioIns.length === 0 || ioOuts.length === 0) {
+    alert('A chip needs at least one INPUT and one OUTPUT.\n\nAdd inputs/outputs from the toolbar, build a circuit, then save as chip.');
+    return;
+  }
+  if (others.length === 0) {
+    alert('Add at least one gate to the circuit before saving as a chip.');
+    return;
+  }
+
+  showModal(
+    'Save as Chip',
+    'Inputs and outputs become external pins. Internal gates are packaged. Canvas will be cleared after saving.',
+    (name) => {
+      if (chipDefs.has(name)) {
+        if (!confirm(`A chip named "${name}" already exists. Overwrite?`)) return;
+      }
+      saveChip(name);
+    }
+  );
+});
+
+function saveChip(name) {
+  // Sort IO by y position so they're ordered visually
+  const ioIns = [...nodes.values()].filter(n => n.kind === 'io_in').sort((a, b) => a.y - b.y);
+  const ioOuts = [...nodes.values()].filter(n => n.kind === 'io_out').sort((a, b) => a.y - b.y);
+
+  // Take a snapshot using the recursive deep-clone so nested chip
+  // instances don't share state with the live canvas after saving.
+  const internalNodes = new Map();
+  for (const n of nodes.values()) {
+    internalNodes.set(n.id, cloneNode(n));
+  }
+  const internalWires = wires.map(w => ({
+    from: { ...w.from },
+    to: { ...w.to }
+  }));
+
+  const def = {
+    name,
+    color: chipPalette[chipColorIdx++ % chipPalette.length],
+    inputs: ioIns.map((n, i) => ({ name: 'in' + i, internalNodeId: n.id })),
+    outputs: ioOuts.map((n, i) => ({ name: 'out' + i, internalNodeId: n.id })),
+    internalNodes,
+    internalWires
+  };
+
+  chipDefs.set(name, def);
+  rebuildChipList();
+
+  // Clear canvas
+  nodes.clear();
+  wires.length = 0;
+  pinStates.clear();
+}
+
+function rebuildChipList() {
+  const list = document.getElementById('chip-list');
+  list.innerHTML = '';
+  for (const def of chipDefs.values()) {
+    const b = document.createElement('button');
+    b.className = 'btn chip';
+    b.textContent = def.name.toUpperCase();
+    b.title = `${def.inputs.length} in · ${def.outputs.length} out · right-click to delete chip definition`;
+    b.style.borderColor = def.color + '55';
+    b.style.color = def.color;
+    b.addEventListener('click', () => {
+      const p = spawnPos();
+      makeChipInstance(def.name, p.x, p.y);
+    });
+    b.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      if (confirm(`Delete chip definition "${def.name}"?\n\nExisting instances on the canvas will stop working correctly.`)) {
+        chipDefs.delete(def.name);
+        rebuildChipList();
+      }
+    });
+    list.appendChild(b);
+  }
+}
+
+// ============================================================
+// KEYBOARD SHORTCUTS
+// ============================================================
+window.addEventListener('keydown', (e) => {
+  if (modal.classList.contains('show')) return;
+  if (e.target.tagName === 'INPUT') return;
+
+  const map = {
+    'a': 'AND', 'o': 'OR', 'n': 'NOT',
+    'x': 'XOR', 'd': 'NAND', 'r': 'NOR'
+  };
+  if (map[e.key.toLowerCase()] && !e.ctrlKey && !e.metaKey) {
+    const p = spawnPos();
+    makeGate(map[e.key.toLowerCase()], p.x, p.y);
+    e.preventDefault();
+  }
+  if (e.key === 'i') {
+    document.querySelector('[data-action="addInput"]').click();
+  }
+  if (e.key === 'O') {
+    document.querySelector('[data-action="addOutput"]').click();
+  }
+});
+
+// ============================================================
+// SEED DEMO CIRCUIT
+// ============================================================
+function seedDemo() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const cx = w / 2;
+  const cy = h / 2;
+
+  const a = makeIOIn(40, cy - 60);
+  const b = makeIOIn(40, cy + 60);
+  const xorGate = makeGate('XOR', cx - 32, cy - 22);
+  const out = makeIOOut(w - 40, cy);
+
+  wires.push({
+    from: { nodeId: a.id, kind: 'out', index: 0 },
+    to: { nodeId: xorGate.id, kind: 'in', index: 0 }
+  });
+  wires.push({
+    from: { nodeId: b.id, kind: 'out', index: 0 },
+    to: { nodeId: xorGate.id, kind: 'in', index: 1 }
+  });
+  wires.push({
+    from: { nodeId: xorGate.id, kind: 'out', index: 0 },
+    to: { nodeId: out.id, kind: 'in', index: 0 }
+  });
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+resize();
+seedDemo();
+tick();
+</script>
+
+</body>
+</html>
